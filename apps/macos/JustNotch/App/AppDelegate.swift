@@ -60,9 +60,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         rebuildPanels()
         installPointerMonitors()
         registerLauncherShortcut()
-        reclaimer = IdleReclaimer(panels: { [unowned self] in Array(panels.values) }) { [unowned self] webView in
+        reclaimer = IdleReclaimer(panels: { [unowned self] in onboarding.openWebView == nil ? Array(panels.values) : [] }) { [unowned self] webView in
             bridge.release(webView)
             webView.reload()
+        } relaunch: {
+            Self.relaunch()
         }
         #if DEBUG
         // The Welcome window's page while it's open, else the island's.
@@ -369,6 +371,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     }
 
     // MARK: preferences
+
+    /// Starts a new copy once this one has exited, then quits. Debug builds pass their `NOTCH_*` settings on.
+    static func relaunch() {
+        let shell = Process()
+        shell.executableURL = URL(fileURLWithPath: "/bin/sh")
+        var open = ["/usr/bin/open", "-n"]
+        #if DEBUG
+        for (name, value) in ProcessInfo.processInfo.environment where name.hasPrefix("NOTCH_") { open += ["--env", "\(name)=\(value)"] }
+        #endif
+        open.append(Bundle.main.bundlePath)
+        // $1 is our pid; the rest is the open command.
+        shell.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; shift; exec \"$@\"", "sh", String(getpid())] + open
+        do {
+            try shell.run()
+            NSApp.terminate(nil)
+        } catch {
+            log.error("relaunch failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
 
     var launchAtLogin: Bool { SMAppService.mainApp.status == .enabled }
 
