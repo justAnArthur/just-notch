@@ -60,8 +60,8 @@ function useEmptyMemory(ref: RefObject<HTMLElement | null>, tab: string | undefi
 
 /**
  * The open island: icon tabs in the wings around the notch and settings at the far right, then the tab's view.
- * No title row: the selected icon says where you are, and each icon names itself on hover (its aria-label). Each snap fits the view (it scrolls
- * past the snap's cap: 240 px, then 560 on the tall snap). Settings is a page of its own that fills the tall snap.
+ * No title row: the selected icon says where you are, and each icon names itself on hover (its aria-label). Each snap has a fixed height (210 px,
+ * then 560 on the tall snap) that the view fills, scrolling past it. Settings is a page of its own that fills the tall snap.
  */
 export default function Expanded({ primary, shape, geometry, step, onFit }: ExpandedProps) {
   const plugins = usePlugins()
@@ -140,7 +140,9 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
           data-swipe-through={fills ? undefined : ''}
           className="edge-fade edge-fade-y relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-1 pb-5 scrollbar-hide"
         >
-          <div ref={measure} className={settings ? 'h-full' : undefined}>
+          {/* A tab fills the snap's fixed height, so a short view centres in it (a widget centres itself) instead of
+              leaving the bottom empty; a long one scrolls. */}
+          <div ref={measure} className={settings ? 'h-full' : 'grid min-h-full grid-rows-[minmax(0,1fr)]'}>
             {settings ? (
               <Settings />
             ) : tab ? (

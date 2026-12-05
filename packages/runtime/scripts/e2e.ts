@@ -289,7 +289,7 @@ await waitState(page, 'expanded')
 check(true, 'a swipe down expands it')
 await settle(page)
 const firstSnap = Math.round((await page.locator('#island > svg path').first().boundingBox())!.height)
-check(Math.abs(firstSnap - 241) <= 1, `the first snap is the same height whatever the tab holds (${firstSnap}px)`)
+check(Math.abs(firstSnap - 211) <= 1, `the first snap is the same height whatever the tab holds (${firstSnap}px)`)
 const fitted = (await page.locator('#island > svg path').first().boundingBox())!.height
 await swipe(page, '#island [data-island-content]', 0, 12)
 await settle(page)
