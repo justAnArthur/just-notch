@@ -15,6 +15,9 @@ final class Updater: NSObject {
     private var found: SUAppcastItem?
     /// An update a scheduled check found, waiting as a gentle reminder: its session stays open until the user acts.
     private var waiting: SUAppcastItem?
+    /// An update downloaded in the background, waiting to install on quit, and the block that installs it now.
+    /// Its session stays open until then, so Sparkle starts no other check meanwhile.
+    private var staged: (item: SUAppcastItem, installNow: () -> Void)?
     /// A check that never hears back (a session Sparkle keeps open, a stalled connection) answers after this.
     private static let checkTimeout: Duration = .seconds(30)
 
@@ -57,6 +60,7 @@ final class Updater: NSObject {
     /// The standard flow: Sparkle's alert, download and Install and Relaunch.
     func install() {
         guard enabled else { return }
+        if let staged { return staged.installNow() }
         // An agent app's windows stay behind the frontmost app unless it activates first.
         NSApp.activate(ignoringOtherApps: true)
         controller.checkForUpdates(nil)
@@ -67,8 +71,14 @@ final class Updater: NSObject {
         guard enabled else { return .error(Self.offMessage) }
         // A scheduled check already found one: Sparkle won't start another session while it waits.
         if let waiting { return available(waiting) }
+        if let staged { return available(staged.item) }
+        // A scheduled check may be running: let it finish rather than refuse.
+        for _ in 0..<30 where controller.updater.sessionInProgress || !controller.updater.canCheckForUpdates {
+            try? await Task.sleep(for: .seconds(1))
+            if let staged { return available(staged.item) }
+        }
         guard controller.updater.canCheckForUpdates, !controller.updater.sessionInProgress else {
-            return .error("An update is already under way.")
+            return .error("Sparkle is still busy with an update. Quit Just Notch and open it again to finish it.")
         }
         return await withCheckedContinuation { continuation in
             checks.append(continuation)
@@ -149,6 +159,15 @@ extension Updater: SPUUpdaterDelegate {
 
     func updater(_ updater: SPUUpdater, didDownloadUpdate item: SUAppcastItem) {
         onState?(.downloading(1))
+    }
+
+    /// Settings and the menu offer it as available; Install… runs `immediateInstallHandler` (install and relaunch).
+    /// Returning true keeps Sparkle from reminding on its own; it still installs on quit.
+    func updater(_ updater: SPUUpdater, willInstallUpdateOnQuit item: SUAppcastItem, immediateInstallationBlock immediateInstallHandler: @escaping () -> Void) -> Bool {
+        staged = (item, immediateInstallHandler)
+        remind(item)
+        onState?(available(item))
+        return true
     }
 
     func updater(_ updater: SPUUpdater, willInstallUpdate item: SUAppcastItem) {

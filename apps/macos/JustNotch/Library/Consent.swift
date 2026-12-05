@@ -96,11 +96,25 @@ enum Consent {
         return run(alert)
     }
 
-    /// Above the island's panel (`NotchPanel`, mainMenu + 3), which otherwise covers the dialog and its buttons.
+    /// Above the island's panel (`NotchPanel`, mainMenu + 3), which otherwise covers the dialog and its buttons, and
+    /// on the Space in front, full screen included. `runModal` drops the window to the modal-panel level as it starts,
+    /// so the level is set again from inside the modal loop; otherwise the dialog waits out of sight and the app,
+    /// blocked on it, looks frozen.
     private static func run(_ alert: NSAlert) -> Bool {
-        NSApp.activate()
+        NSApp.activate(ignoringOtherApps: true)
         alert.layout()
-        alert.window.level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 4)
+        let window = alert.window
+        window.collectionBehavior.formUnion([.canJoinAllSpaces, .fullScreenAuxiliary])
+        let level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 4)
+        window.level = level
+        // Fires once the modal session has started, after `runModal` has set its own level.
+        let raise = Timer(timeInterval: 0, repeats: false) { _ in
+            MainActor.assumeIsolated {
+                window.level = level
+                window.makeKeyAndOrderFront(nil)
+            }
+        }
+        RunLoop.main.add(raise, forMode: .modalPanel)
         return alert.runModal() == .alertFirstButtonReturn
     }
 }
