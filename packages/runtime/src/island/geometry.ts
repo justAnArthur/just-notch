@@ -19,16 +19,12 @@ export interface Box {
 
 /** The open panel the notch kit's widgets are laid out for; its first snap fits the content up to `h`. */
 export const EXPANDED = { w: 648, h: 240 }
-/** The tall snap's cap: settings fills it, a tab pulled down grows only as far as its tall layout needs. */
+/** The tall snap: every tab and settings pulled down are this tall. */
 const SHEET_H = 560
-/** The least the tall snap shrinks to. */
-const FIT_MIN = 140
-/** The open island's height around its content: the tab row (the notch's height), the gap above the content (pt-1) and the bottom inset (pb-5, as the sides). */
-export const chromeHeight = (g: ScreenGeometry) => g.notch.h + 4 + 20
 
 /**
- * How tall the open island is: the first snap is always EXPANDED.h, so switching tabs doesn't make it jump; the tall
- * one fits `content` up to SHEET_H.
+ * How tall the open island is: EXPANDED.h at the first snap and SHEET_H at the tall one, whatever the tab holds, so
+ * switching tabs never makes it jump. `content` is still measured, for the gestures.
  */
 export interface Sheet {
   snap: 0 | 1
@@ -107,8 +103,7 @@ export function shapeFor(state: IslandState, g: ScreenGeometry, sheet: Sheet = {
   if (state === 'flash') return { w: notch.w + 2 * (slot + 64), h: notch.h + 48, radius: RADIUS.flash, shoulder: 10 }
   const room = panel.h - 24
   const cap = sheet.snap === 1 ? SHEET_H : EXPANDED.h
-  const fits = sheet.snap === 1 && sheet.content !== undefined && !sheet.fill
-  const h = Math.min(room, fits ? Math.max(FIT_MIN, Math.min(cap, Math.ceil(sheet.content! + chromeHeight(g)))) : cap)
+  const h = Math.min(room, cap)
   return { w: Math.min(EXPANDED.w, panel.w - 28), h, radius: RADIUS.expanded, shoulder: 14 }
 }
 

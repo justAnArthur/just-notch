@@ -87,10 +87,9 @@ describe('stripLayout', () => {
 
 describe('shapeFor', () => {
   const g = { notch: { x: 0, y: 0, w: 185, h: 32 }, panel: { x: 0, y: 0, w: 800, h: 620 } } as unknown as ScreenGeometry
-  const chrome = 32 + 4 + 20
 
-  test('the tall snap fits its content too, capped at 560', () => {
-    expect(shapeFor('expanded', g, { snap: 1, content: 300 }).h).toBe(300 + chrome)
+  test('the tall snap is 560 for every tab', () => {
+    expect(shapeFor('expanded', g, { snap: 1, content: 300 }).h).toBe(560)
     expect(shapeFor('expanded', g, { snap: 1, content: 900 }).h).toBe(560)
     expect(shapeFor('expanded', g, { snap: 1 }).h).toBe(560)
   })
