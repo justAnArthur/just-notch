@@ -19,9 +19,8 @@ final class PanelController {
     private var fileDragActive = false
     /// A file drag from another app is in flight (set by the app's pointer polling).
     private var externalFileDrag = false
-    /// Faded out for a call (`ScreenLayout.hideWhen.calls`).
-    private(set) var steppedAside = false
-    /// A full-screen app on this screen: the island stays reachable but shows only flashes (`ScreenGeometry.quiet`).
+    /// A full-screen app on this screen, or a call: the island stays reachable but shows only flashes
+    /// (`ScreenGeometry.quiet`).
     private var quiet = false
     /// The last time the pointer was at the island, its shape changed or a drag touched it (`IdleReclaimer`).
     private(set) var lastActive = Date()
@@ -83,7 +82,7 @@ final class PanelController {
             events.send("hover", HoverPayload(inside: inZone), key: "hover", to: [webView])
         }
 
-        let interactive = !steppedAside && (inRegion || ((externalFileDrag || fileDragActive) && inZone))
+        let interactive = (inRegion || ((externalFileDrag || fileDragActive) && inZone))
         // Keep a press that started on the island (a drag gesture, a text selection) inside the panel.
         let pressed = NSEvent.pressedMouseButtons != 0 && !panel.ignoresMouseEvents && !externalFileDrag
         if panel.ignoresMouseEvents == interactive, interactive || !pressed {
@@ -107,24 +106,14 @@ final class PanelController {
 
     // MARK: stepping aside
 
-    /// Quiets the island for a full-screen app here, and fades it out (or back) for a call; never while the
-    /// launcher is open here.
+    /// Quiets the island for a full-screen app here, and everywhere during a call. It used to fade out for a call,
+    /// but an app that keeps the microphone open (Telegram can) then left no way to reach the island or the launcher.
     func updatePresence(fullScreen: Set<String>, call: Bool) {
         let rules = ScreenLayout.hideWhen
-        quiet = rules.fullScreen && fullScreen.contains(geometry.screenId)
+        quiet = (rules.fullScreen && fullScreen.contains(geometry.screenId)) || (rules.calls && call)
         var next = geometry
         next.quiet = quiet
         setGeometry(next)
-
-        let aside = !panel.launcher && rules.calls && call
-        guard aside != steppedAside else { return }
-        steppedAside = aside
-        if aside { panel.ignoresMouseEvents = true }
-        NSAnimationContext.runAnimationGroup { context in
-            context.duration = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? 0 : 0.2
-            panel.animator().alphaValue = aside ? 0 : 1
-        }
-        if !aside { pointerMoved() }
     }
 
     // MARK: files

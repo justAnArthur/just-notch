@@ -14,6 +14,8 @@ export interface InlineAnswer {
 
 export interface AnswerEnv {
   rates?: CurrencyRates | null
+  /** Where an amount with no target goes ("400 uah"): a code such as "EUR". */
+  currency?: string
   now?: Date
   locale?: string
   timeZone?: string

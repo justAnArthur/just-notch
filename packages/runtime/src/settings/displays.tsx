@@ -48,8 +48,8 @@ export default function DisplaysPage({ preferences, onChange }: DisplaysPageProp
           onCheckedChange={(fullScreen) => onChange({ hideWhen: { fullScreen } })}
         />
         <SwitchRow
-          label="During calls"
-          description="Hides the island while an app uses the microphone. It never shows in screen shares or recordings."
+          label="Quiet during calls"
+          description="While an app uses the microphone, nothing playing or running shows, only volume, brightness and alerts. It still opens when you point at the notch, and never shows in screen shares or recordings."
           checked={hideWhen.calls}
           onCheckedChange={(calls) => onChange({ hideWhen: { calls } })}
         />

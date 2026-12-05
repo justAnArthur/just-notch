@@ -288,12 +288,8 @@ await swipe(page, '#island svg path', 0, 12)
 await waitState(page, 'expanded')
 check(true, 'a swipe down expands it')
 await settle(page)
-const insets = await page.evaluate(() => {
-  const island = document.querySelector('#island svg path')!.getBoundingClientRect()
-  const content = document.querySelector('#island [data-island-content] > div')!.getBoundingClientRect()
-  return { bottom: Math.round(island.bottom - content.bottom) }
-})
-check(insets.bottom === 20, `the first snap fits the content: 20px at the bottom as at the sides (${insets.bottom}px)`)
+const firstSnap = Math.round((await page.locator('#island > svg path').first().boundingBox())!.height)
+check(Math.abs(firstSnap - 241) <= 1, `the first snap is the same height whatever the tab holds (${firstSnap}px)`)
 const fitted = (await page.locator('#island > svg path').first().boundingBox())!.height
 await swipe(page, '#island [data-island-content]', 0, 12)
 await settle(page)

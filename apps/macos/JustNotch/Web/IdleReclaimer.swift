@@ -53,7 +53,7 @@ final class IdleReclaimer {
         let idle = panels.filter { panel in
             // The pill on a display without a notch is visible: it would blink.
             panel.isQuiet && now.timeIntervalSince(panel.lastActive) >= Self.quietFor
-                && (panel.geometry.hasNotch || panel.steppedAside || panel.geometry.quiet || panel.geometry.mode == .hidden)
+                && (panel.geometry.hasNotch || panel.geometry.quiet || panel.geometry.mode == .hidden)
         }
         if !relaunching, !panels.isEmpty, idle.count == panels.count, let app = Self.footprint(of: getpid()), app > Self.appThreshold {
             return relaunchIfIdle(idle, footprint: app)

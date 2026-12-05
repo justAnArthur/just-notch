@@ -14,9 +14,9 @@ const NAMES: Record<string, string> = {
   riyal: 'SAR', dong: 'VND', manat: 'AZN', taka: 'BDT', real: 'BRL', reais: 'BRL', peso: 'MXN', forint: 'HUF', shekel: 'ILS',
 }
 
-// [prefix symbol] amount [currency] (in|to|→) currency
+// [prefix symbol] amount [currency] [(in|to|→) currency]: without a target it goes to the default currency
 const PATTERN =
-  /^([^\d\s.,-]{1,3})?\s*(\d+(?:[.,]\d+)*|[.,]\d+)\s*([^\d\s]*?)(?:\s+(?:in|to|into|as)\s+|\s*(?:->|→|=)\s*)([^\d\s]+)$/i
+  /^([^\d\s.,-]{1,3})?\s*(\d+(?:[.,]\d+)*|[.,]\d+)\s*([^\d\s]*?)(?:(?:\s+(?:in|to|into|as)\s+|\s*(?:->|→|=)\s*)([^\d\s]+))?$/i
 
 const rateOf = (code: string, rates: CurrencyRates) => (code === 'EUR' ? 1 : rates.rates[code])
 
@@ -30,13 +30,31 @@ function fractionDigits(code: string): number {
   return new Intl.NumberFormat('en', { style: 'currency', currency: code }).resolvedOptions().maximumFractionDigits ?? 2
 }
 
-export function currencyAnswer(input: string, rates: CurrencyRates | null | undefined, locale?: string): InlineAnswer | null {
+const EURO = ['AT', 'BE', 'CY', 'DE', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PT', 'SI', 'SK', 'BG']
+const BY_REGION: Record<string, string> = {
+  US: 'USD', GB: 'GBP', UA: 'UAH', CZ: 'CZK', PL: 'PLN', HU: 'HUF', RO: 'RON', CH: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK',
+  CA: 'CAD', AU: 'AUD', JP: 'JPY', CN: 'CNY', IN: 'INR', KR: 'KRW', TR: 'TRY', IL: 'ILS', BR: 'BRL', MX: 'MXN',
+}
+
+/** The currency of the locale's region ("sk-SK" → EUR), USD when the region is unknown. */
+export function localCurrency(locale?: string): string {
+  let region: string | undefined
+  try {
+    region = new Intl.Locale(locale ?? Intl.DateTimeFormat().resolvedOptions().locale).maximize().region
+  } catch {}
+  if (!region) return 'USD'
+  return EURO.includes(region) ? 'EUR' : (BY_REGION[region] ?? 'USD')
+}
+
+/** "12 usd to eur", or "400 uah" alone, which goes to `currency` (the default one). */
+export function currencyAnswer(input: string, rates: CurrencyRates | null | undefined, locale?: string, currency?: string): InlineAnswer | null {
   const m = input.match(PATTERN)
   if (!m || !rates) return null
   const [, prefix, rawAmount, suffix, target] = m
   if (prefix && suffix) return null
+  if (!prefix && !suffix) return null
   const from = currencyCode(prefix ?? suffix, rates)
-  const to = currencyCode(target, rates)
+  const to = target ? currencyCode(target, rates) : currency && from !== currency ? currencyCode(currency, rates) : null
   const amount = parseNumber(rawAmount, locale)
   if (!from || !to || !Number.isFinite(amount)) return null
 

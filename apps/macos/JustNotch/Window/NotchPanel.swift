@@ -163,12 +163,10 @@ enum ScreenLayout {
         return screens.map { DisplayInfo(id: id($0), name: $0.localizedName, hasNotch: $0.safeAreaInsets.top > 0, mode: mode($0, among: screens)) }
     }
 
-    /// The screens that get a panel: those not `hidden`. With every display hidden the preferred one keeps its
-    /// panel, island hidden, since the launcher drops out of a panel.
+    /// Every screen gets a panel: a `hidden` one shows no island but still hosts the launcher, which opens on the
+    /// screen with the pointer, as Spotlight does (a laptop open beside an external display used to get it only on
+    /// the laptop).
     static func targetScreens() -> [NSScreen] {
-        let screens = NSScreen.screens
-        let shown = screens.filter { mode($0, among: screens) != .hidden }
-        if shown.isEmpty, let fallback = preferred(screens) { return [fallback] }
-        return shown
+        NSScreen.screens
     }
 }

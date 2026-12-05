@@ -35,7 +35,7 @@ export function inlineAnswer(input: string, env: AnswerEnv = {}): InlineAnswer |
       dateAnswer(text, full) ??
       timeAnswer(text, full) ??
       unitAnswer(text, env.locale) ??
-      currencyAnswer(text, env.rates, env.locale) ??
+      currencyAnswer(text, env.rates, env.locale, env.currency) ??
       mathAnswer(text, env.locale)
     )
   } catch {

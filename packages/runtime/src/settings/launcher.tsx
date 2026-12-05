@@ -1,7 +1,8 @@
 import type { AppPreferences, Methods } from '@just-notch/bridge-schema'
 import { Button, Input, Kbd, List, Switch } from '@justanarthur/modo-ui'
 import { ArrowDown, ArrowUp, X } from 'lucide-react'
-import { SwitchRow } from '@just-notch/sdk'
+import { SelectRow, SwitchRow } from '@just-notch/sdk'
+import { localCurrency } from '../launcher/engines/currency'
 import { useEffect, useState } from 'react'
 import { call } from '../host/client'
 import { useStored } from '../launcher/apps'
@@ -91,6 +92,7 @@ export default function LauncherPage({ preferences, error, onChange }: LauncherP
           </List.Row>
         )}
       </List.Section>
+      <DefaultCurrency store={store} />
       <RootSources store={store} />
       <Excludes store={store} />
       <AliasesAndHotkeys store={store} launcherHotkey={launcher.shortcut} />
@@ -107,6 +109,25 @@ export default function LauncherPage({ preferences, error, onChange }: LauncherP
 }
 
 /** What the root search shows: each source on or off, in an order that breaks ties between equally good results. */
+const CURRENCIES = ['EUR', 'USD', 'GBP', 'UAH', 'CZK', 'PLN', 'HUF', 'CHF', 'SEK', 'NOK', 'DKK', 'RON', 'CAD', 'AUD', 'JPY', 'CNY', 'INR', 'TRY']
+
+/** Where an amount typed alone converts ("400 uah"). */
+function DefaultCurrency({ store }: { store: LauncherStore }) {
+  const auto = localCurrency(navigator.language)
+  const options = [{ value: 'auto', label: `Automatic (${auto})` }, ...CURRENCIES.map((code) => ({ value: code, label: code }))]
+  return (
+    <List.Section title="Answers">
+      <SelectRow
+        label="Default currency"
+        description="Type an amount alone, like “400 uah”, and it converts to this one."
+        options={options}
+        value={store.prefs.currency ?? 'auto'}
+        onValueChange={(value) => store.update((prefs) => ({ ...prefs, currency: value === 'auto' ? undefined : value }))}
+      />
+    </List.Section>
+  )
+}
+
 function RootSources({ store }: { store: LauncherStore }) {
   const sources = rootSources(useScopes())
   const sections = orderedSections(store.prefs.sections, sources.map((s) => s.id))

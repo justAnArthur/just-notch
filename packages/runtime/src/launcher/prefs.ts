@@ -48,6 +48,8 @@ export interface LauncherPrefs {
   sections: RootSection[]
   /** Folders whose files never show (`~/Library`, a build folder). */
   excludes: string[]
+  /** Where "400 uah" converts to; unset follows the region (`localCurrency`). */
+  currency?: string
 }
 
 export const DEFAULT_FALLBACKS: Fallback[] = [
@@ -65,6 +67,7 @@ export function withDefaults(stored: Partial<LauncherPrefs> | undefined): Launch
     fallbacks: [...fallbacks, ...DEFAULT_FALLBACKS.filter((d) => !fallbacks.some((f) => f.id === d.id))],
     sections: stored?.sections ?? [],
     excludes: stored?.excludes ?? [],
+    currency: stored?.currency,
   }
 }
 

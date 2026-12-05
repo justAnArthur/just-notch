@@ -99,8 +99,8 @@ describe('shapeFor', () => {
     expect(shapeFor('expanded', g, { snap: 1, content: 200, fill: true }).h).toBe(560)
   })
 
-  test('the first snap still caps at 240', () => {
-    expect(shapeFor('expanded', g, { snap: 0, content: 120 }).h).toBe(120 + chrome)
+  test('the first snap is 240 for every tab, short or long', () => {
+    expect(shapeFor('expanded', g, { snap: 0, content: 120 }).h).toBe(240)
     expect(shapeFor('expanded', g, { snap: 0, content: 400 }).h).toBe(240)
   })
 })

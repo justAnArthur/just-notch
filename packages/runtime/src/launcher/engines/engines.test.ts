@@ -1,6 +1,7 @@
 import type { CurrencyRates } from '@just-notch/bridge-schema'
 import { describe, expect, it } from 'vitest'
 import { formatNumber, parseNumber } from './format'
+import { localCurrency } from './currency'
 import { type AnswerEnv, inlineAnswer } from './index'
 
 const rates: CurrencyRates = { base: 'EUR', date: '2026-11-18', rates: { USD: 1.25, GBP: 0.85, JPY: 160, CZK: 25 } }
@@ -193,6 +194,21 @@ describe('currency', () => {
       copy: expectedCopy,
       detail: 'ECB rates of 18 Nov 2026',
     })
+  })
+
+  it('converts an amount alone to the default currency', () => {
+    const withUah: CurrencyRates = { ...rates, rates: { ...rates.rates, UAH: 50 }, extra: { source: 'NBU', date: '2026-11-19', codes: ['UAH'] } }
+    expect(answer('400 uah', { rates: withUah, currency: 'EUR' })).toMatchObject({ expression: '400 UAH → EUR', copy: '8.00' })
+    expect(answer('$10', { currency: 'EUR' })).toMatchObject({ expression: '10 USD → EUR' })
+    expect(answer('400 eur', { currency: 'EUR' })).toBeNull()
+    expect(answer('400 usd')).toBeNull()
+  })
+
+  it('takes the default currency from the region', () => {
+    expect(localCurrency('sk-SK')).toBe('EUR')
+    expect(localCurrency('uk-UA')).toBe('UAH')
+    expect(localCurrency('en-US')).toBe('USD')
+    expect(localCurrency('cs')).toBe('CZK')
   })
 
   it('crosses currencies the ECB leaves out through the NBU', () => {

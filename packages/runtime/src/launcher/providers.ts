@@ -6,6 +6,7 @@ import { call } from '../host/client'
 import { subscribeTopic } from '../host/topics'
 import { type LoadedPlugin, usePlugins } from '../plugins/loader'
 import { searchApps, useAppIndex } from './apps'
+import { localCurrency } from './engines/currency'
 import { type InlineAnswer, inlineAnswer } from './engines'
 import { type Frecency, frecencyScore, type Knowledge, queryBoost, rankScore } from './frecency'
 import { bestScore, FUZZY_MAX, matchScore, normalize } from './match'
@@ -373,7 +374,7 @@ export function useSearch(query: string, scope: Scope | undefined, scopes: Scope
       ...state,
     }
   }
-  const answer = inlineAnswer(q, { rates, ans: store.ans })
+  const answer = inlineAnswer(q, { rates, ans: store.ans, currency: prefs.currency ?? localCurrency(navigator.language) })
   const bySource: (Group & { id: string })[] = []
   if (on('apps')) bySource.push({ id: 'apps', title: 'Applications', rows: appResults(BUILT_IN[0].rootLimit as number).map((r) => ({ row: described(appRow(r.id, r.app.name, r.app.path)), match: r.match })) })
   if (on('actions')) bySource.push({ id: 'actions', title: 'Actions', rows: actionResults(BUILT_IN[2].rootLimit as number).map((a) => ({ row: actionRow(a), match: a.match })) })
