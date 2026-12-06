@@ -21,6 +21,11 @@
 # secret (`generate_keys -x`), and an `appcast.xml` naming this release is attached too; the app reads
 # releases/latest/download/appcast.xml. Without the secret the release ships without an appcast (warning).
 # CFBundleVersion is major*10000 + minor*100 + patch, so it grows with every release (Sparkle compares it).
+#
+# Latest: release-on-tag.yml marks the new release Latest as soon as the tag lands, before this build has
+# attached anything, so releases/latest/download/appcast.xml (and JustNotch.zip) 404 for the whole build,
+# and for good if it fails. The hold-latest job hands Latest back to the newest release that has an
+# appcast; the build marks its own release Latest once its files are up.
 # ---
 name: build-macos-on-tag
 run-name: "macOS app — ${{ inputs.tag || github.ref_name }}"
@@ -39,6 +44,29 @@ permissions:
   contents: write
 
 jobs:
+  hold-latest:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Keep the last finished release Latest while this one builds
+        run: |
+          for _ in $(seq 1 30); do gh release view "$TAG" > /dev/null 2>&1 && break; sleep 10; done
+          # the build may have finished first: then its release is complete and stays Latest
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx appcast.xml; then exit 0; fi
+          for tag in $(gh release list --limit 100 --exclude-drafts --exclude-pre-releases --json tagName \
+            --jq '.[].tagName | select(startswith("just-notch@"))' | sort -rV); do
+            [ "$tag" = "$TAG" ] && continue
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx appcast.xml; then
+              gh release edit "$tag" --latest
+              echo "Latest while $TAG builds: $tag"
+              exit 0
+            fi
+          done
+          echo "::warning::no earlier just-notch@* release with an appcast to keep Latest"
+
   build:
     runs-on: macos-26
     timeout-minutes: 30
@@ -171,6 +199,8 @@ jobs:
           gh release upload "$TAG" JustNotch.zip --clobber
           # the feed the app reads: releases/latest/download/appcast.xml
           if [ -n "${{ steps.appcast.outputs.appcast }}" ]; then gh release upload "$TAG" appcast.xml --clobber; fi
+          # now that its files are up, a stable release takes Latest back from hold-latest
+          if [[ "${{ steps.version.outputs.version }}" != *-* ]]; then gh release edit "$TAG" --latest; fi
 
       - name: Delete the signing keychain
         if: always() && steps.signing.outputs.keychain != ''

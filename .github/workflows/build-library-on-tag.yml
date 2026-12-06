@@ -124,10 +124,14 @@ jobs:
       - name: Keep the app release Latest
         if: steps.meta.outputs.skip != 'true'
         run: |
-          app="$(gh release list --limit 100 --exclude-drafts --exclude-pre-releases --json tagName \
-            --jq '.[].tagName | select(startswith("just-notch@"))' | sort -V | tail -n 1)"
+          # the newest one with an appcast: a release still building has none yet
+          app=""
+          for tag in $(gh release list --limit 100 --exclude-drafts --exclude-pre-releases --json tagName \
+            --jq '.[].tagName | select(startswith("just-notch@"))' | sort -rV); do
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx appcast.xml; then app="$tag"; break; fi
+          done
           if [ -z "$app" ]; then
-            echo "::warning::no stable just-notch@* release to mark Latest"
+            echo "::warning::no stable just-notch@* release with an appcast to mark Latest"
             exit 0
           fi
           gh release edit "$app" --latest
