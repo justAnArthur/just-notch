@@ -23,7 +23,7 @@ export default function DisplaysPage({ preferences, onChange }: DisplaysPageProp
       <List.Section title="Island">
         <SwitchRow
           label="Open only on the notch"
-          description="The island opens once the pointer is on the notch. Off, it opens as the pointer comes near."
+          description="The island opens once the pointer is on the notch. Off, it also opens just beside the notch, never below it."
           checked={hoverArea === 'notch'}
           onCheckedChange={(on) => onChange({ hoverArea: on ? 'notch' : 'around' })}
         />

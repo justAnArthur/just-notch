@@ -5,7 +5,9 @@ import QuickLookThumbnailing
 /// One notch panel on one screen: its web view, hit regions, hover zone and file drags.
 @MainActor
 final class PanelController {
-    private static let hoverInset = (x: 20.0, y: 10.0)
+    /// The "around" margin: sideways only. Below the notch sit tabs and menus people click; a margin there opened the
+    /// island over them.
+    private static let hoverMargin = 20.0
     private static let dragImageSize = 64.0
 
     let panel: NotchPanel
@@ -95,9 +97,9 @@ final class PanelController {
         return fileDragActive || hitRegions.contains { $0.contains(p) }
     }
 
-    /// Where pointing opens the island: the notch and a margin around it, or the notch alone (`ScreenLayout.hoverArea`).
+    /// Where pointing opens the island: the notch and a margin beside it, or the notch alone (`ScreenLayout.hoverArea`).
     private var hoverZone: Rect {
-        ScreenLayout.hoverArea == .notch ? geometry.notch : geometry.notch.insetBy(dx: -Self.hoverInset.x, dy: -Self.hoverInset.y)
+        ScreenLayout.hoverArea == .notch ? geometry.notch : geometry.notch.insetBy(dx: -Self.hoverMargin, dy: 0)
     }
 
     private func panelPoint(screen point: NSPoint) -> CGPoint {
