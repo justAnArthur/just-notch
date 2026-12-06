@@ -141,6 +141,15 @@ final class Updater: NSObject {
 }
 
 extension Updater: SPUUpdaterDelegate {
+    /// The feed with a fresh query each check: GitHub's CDN keeps serving releases/latest/download/appcast.xml from
+    /// before a release for a while, so a Check Now right after one found nothing until it was clicked again.
+    func feedURLString(for updater: SPUUpdater) -> String? {
+        guard let feed = Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") as? String,
+              var parts = URLComponents(string: feed) else { return nil }
+        parts.queryItems = (parts.queryItems ?? []) + [URLQueryItem(name: "t", value: String(Int(Date().timeIntervalSince1970)))]
+        return parts.string
+    }
+
     func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
         found = item
     }
