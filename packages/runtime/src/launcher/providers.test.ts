@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { actionKey } from './actions'
-import { answerActions, matchActions } from './providers'
+import { answerActions, matchActions, type Scope, scopeByKeyword } from './providers'
 
 describe('root ranking', () => {
   const shortcuts = ['Start Pomodoro', 'Translate Clipboard', 'Morning Summary', 'Copy Timestamp', 'Resize Images']
@@ -47,5 +47,19 @@ describe('answer actions', () => {
       ['Copy Expression', '⌥↩'],
     ])
     expect(actions[0].shortcut).toBe('Command+C')
+  })
+})
+
+describe('scopeByKeyword', () => {
+  const windows = { id: 'plugin:windows', title: 'Window Management', keywords: ['window', 'windows', 'win'] } as unknown as Scope
+
+  it('enters a scope on its keyword and a space', () => {
+    expect(scopeByKeyword('windows left', [windows])).toEqual({ scope: windows, rest: 'left' })
+  })
+
+  it("stays put while an app's name starts with what's typed", () => {
+    expect(scopeByKeyword('windows ', [windows], ['Windows App'])).toBeUndefined()
+    expect(scopeByKeyword('windows ap', [windows], ['Windows App'])).toBeUndefined()
+    expect(scopeByKeyword('windows le', [windows], ['Windows App'])).toEqual({ scope: windows, rest: 'le' })
   })
 })

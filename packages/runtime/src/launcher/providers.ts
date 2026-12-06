@@ -446,10 +446,15 @@ function allApps(apps: ReturnType<typeof useAppIndex>) {
   return apps.filter((a) => a.path).map((app) => ({ id: `app:${app.bundleId}`, app: { ...app, path: app.path as string }, match: 0, score: 0 }))
 }
 
-/** A keyword and a space at the start of the query enter that scope: `clip `, `file `. */
-export function scopeByKeyword(query: string, scopes: Scope[]): { scope: Scope; rest: string } | undefined {
+/**
+ * A keyword and a space at the start of the query enter that scope: `clip `, `file `. Not while an app's name still
+ * starts with what's typed: `windows ` is on its way to Windows App, not into Window Management.
+ */
+export function scopeByKeyword(query: string, scopes: Scope[], names: readonly string[] = []): { scope: Scope; rest: string } | undefined {
   const match = /^(\S+)\s(.*)$/.exec(query)
   if (!match) return undefined
+  const typed = query.toLowerCase()
+  if (names.some((name) => name.toLowerCase().startsWith(typed))) return undefined
   const word = match[1].toLowerCase()
   const scope = scopes.find((s) => s.keywords.includes(word))
   return scope && { scope, rest: match[2] }

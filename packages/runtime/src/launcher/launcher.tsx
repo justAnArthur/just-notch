@@ -437,7 +437,8 @@ export default function Launcher({ geometry }: { geometry: ScreenGeometry }) {
   // A scope's keyword and a space enter it: `clip `, `file `.
   useEffect(() => {
     if (scope !== undefined) return
-    const hit = scopeByKeyword(query, scopes)
+    const apps = view.sections.flatMap((section) => section.rows.filter((row) => row.id.startsWith('app:')).map((row) => row.title))
+    const hit = scopeByKeyword(query, scopes, apps)
     if (!hit) return
     setScope(scopes.indexOf(hit.scope))
     setQuery(hit.rest)

@@ -314,6 +314,7 @@ const MOCK_APPS: [string, string, string[]?][] = [
   ['com.apple.systempreferences', 'System Settings', ['System Preferences']],
   ['com.apple.Terminal', 'Terminal'],
   ['com.microsoft.VSCode', 'Visual Studio Code', ['Code']],
+  ['com.microsoft.rdc.macos', 'Windows App'],
   ['com.apple.dt.Xcode', 'Xcode'],
   ['dev.zed.Zed', 'Zed'],
   ['app.zen-browser.zen', 'Zen'],
