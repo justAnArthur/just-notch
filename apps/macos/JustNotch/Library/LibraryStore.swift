@@ -115,7 +115,10 @@ final class LibraryStore {
 
     /// Installs or updates `id` from the catalog, then answers with it as installed.
     func install(_ id: String) async throws -> InstalledPlugin {
-        guard busy.insert(id).inserted else { throw ServiceError("\(id) is already being installed") }
+        guard busy.insert(id).inserted else {
+            if Consent.bringForward() { throw ServiceError("Answer the dialog to finish installing \(id).") }
+            throw ServiceError("\(id) is already being installed")
+        }
         defer {
             busy.remove(id)
             phases[id] = nil

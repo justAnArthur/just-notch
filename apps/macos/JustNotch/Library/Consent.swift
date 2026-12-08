@@ -104,6 +104,9 @@ enum Consent {
         NSApp.activate(ignoringOtherApps: true)
         alert.layout()
         let window = alert.window
+        center(window)
+        showing = window
+        defer { showing = nil }
         window.collectionBehavior.formUnion([.canJoinAllSpaces, .fullScreenAuxiliary])
         let level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 4)
         window.level = level
@@ -116,6 +119,28 @@ enum Consent {
         }
         RunLoop.main.add(raise, forMode: .modalPanel)
         return alert.runModal() == .alertFirstButtonReturn
+    }
+
+    /// The dialog waiting for an answer, if any.
+    private static var showing: NSWindow?
+
+    /// Brings a waiting dialog back in front, on the screen with the pointer; false when none is waiting.
+    /// A second Install while the first waits on its dialog lands here instead of failing.
+    @discardableResult
+    static func bringForward() -> Bool {
+        guard let window = showing else { return false }
+        NSApp.activate(ignoringOtherApps: true)
+        center(window)
+        window.makeKeyAndOrderFront(nil)
+        return true
+    }
+
+    /// On the screen with the pointer, where the click that asked for it was, not on the main display.
+    private static func center(_ window: NSWindow) {
+        let mouse = NSEvent.mouseLocation
+        guard let screen = NSScreen.screens.first(where: { NSMouseInRect(mouse, $0.frame, false) }) ?? NSScreen.main else { return }
+        let area = screen.visibleFrame
+        window.setFrameOrigin(NSPoint(x: area.midX - window.frame.width / 2, y: area.midY + area.height / 6 - window.frame.height / 2))
     }
 }
 
