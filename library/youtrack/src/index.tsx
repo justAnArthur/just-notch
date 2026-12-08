@@ -2,7 +2,7 @@ import { Widget } from '@justanarthur/modo-ui-notch'
 import { Button, Input, List, ScrollArea, Spinner, Tabs } from '@justanarthur/modo-ui'
 import { definePlugin, usePlugin, useSecret, useSheet, useStorage } from '@just-notch/sdk'
 import { ExternalLink, KeyRound, Link, ListChecks, Plus, RefreshCw, Search, Trash2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { type Connection, searchIssues, type SearchResult } from './api'
 import { DEFAULT_SEARCHES, ERROR_TEXT, missingSuggestions, type Issue, normalizeBaseUrl, type SavedSearch, searchUrl } from './youtrack'
 
@@ -212,10 +212,22 @@ function ConnectionSettings() {
     // `*.youtrack.cloud` is in the manifest; a self-hosted instance needs the user's yes.
     void net.requestHost(next, 'Your YouTrack server')
   }
-  const saveToken = () => {
-    const next = secret.trim() || null
-    if (next !== token) void setToken(next)
+  const [tokenError, setTokenError] = useState<string>()
+  const saveToken = (value = secret) => {
+    const next = value.trim() || null
+    if (next === token) return
+    setTokenError(undefined)
+    setToken(next).catch((reason: unknown) => setTokenError(`The token wasn't saved: ${reason instanceof Error ? reason.message : String(reason)}`))
   }
+  // A pasted token saves itself; closing the island unmounts the page without a blur, which lost it.
+  useEffect(() => {
+    const timer = setTimeout(() => saveToken(), 600)
+    return () => clearTimeout(timer)
+  }, [secret])
+  // The address waits for Enter or blur (a self-hosted one asks for access), or for the page closing.
+  const latest = useRef(saveUrl)
+  latest.current = saveUrl
+  useEffect(() => () => latest.current(), [])
 
   return (
     <List.Section title="Connection">
@@ -239,10 +251,12 @@ function ConnectionSettings() {
           placeholder="perm:…"
           className="w-56"
           onValueChange={setSecret}
-          onBlur={saveToken}
+          invalid={tokenError !== undefined}
+          onBlur={() => saveToken()}
           onKeyDown={(event) => event.key === 'Enter' && saveToken()}
         />
       </List.Row>
+      {tokenError && <List.Row label={tokenError} />}
     </List.Section>
   )
 }
