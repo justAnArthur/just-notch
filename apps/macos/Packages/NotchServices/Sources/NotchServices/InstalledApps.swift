@@ -42,8 +42,8 @@ enum InstalledApps {
             return urls.compactMap { url -> AppInfo? in
                 guard let info = NSDictionary(contentsOf: url.appendingPathComponent("Contents/Info.plist")),
                       let id = info["CFBundleIdentifier"] as? String, id != own, seen.insert(id).inserted else { return nil }
-                // Background agents and helpers don't belong in a launcher.
-                if (info["LSUIElement"] as? Bool) == true || (info["LSUIElement"] as? String) == "1" || (info["LSBackgroundOnly"] as? Bool) == true { return nil }
+                // Menu bar apps (LSUIElement: Docker, Amphetamine) count: the user installed and opens them.
+                // Helpers live inside other bundles, which the scan never enters.
                 let shown = name(url)
                 let others = [info["CFBundleDisplayName"], info["CFBundleName"], url.deletingPathExtension().lastPathComponent]
                     .compactMap { $0 as? String }.filter { $0.caseInsensitiveCompare(shown) != .orderedSame }
