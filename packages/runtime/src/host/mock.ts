@@ -786,7 +786,11 @@ const handlers: Handlers = {
     return null
   },
   'deepLinks.initial': () => ({ url: null }),
-  'updater.check': () => (update ? { kind: 'available', version: update } : { kind: 'idle' }),
+  // Sparkle moves the last check's time on every check, as Settings' "Last checked" label shows.
+  'updater.check': () => {
+    updaterPreferences = { ...updaterPreferences, lastChecked: Date.now() }
+    return update ? { kind: 'available', version: update } : { kind: 'idle' }
+  },
   'updater.install': () => {
     if (!update) {
       emit({ type: 'updater.state', payload: { kind: 'idle' } })

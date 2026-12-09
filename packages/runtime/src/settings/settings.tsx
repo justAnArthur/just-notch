@@ -64,8 +64,12 @@ function useUpdaterPreferences() {
   return [preferences, change, reload] as const
 }
 
-/** Sparkle checks here; installing opens its own window, whose steps (and the menu's, and scheduled checks') come back as `updater.state`. */
-function Updates({ onChecked }: { onChecked: () => void }) {
+/**
+ * Sparkle checks here; installing opens its own window, whose steps (and the menu's, and scheduled checks') come back
+ * as `updater.state`. Held by the whole settings window, not the row: the row remounts when its label changes
+ * ("Last checked just now" after a check) and on every visit to About, and a found update must not vanish with it.
+ */
+function useUpdateCheck(onChecked: () => void) {
   const [state, setState] = useState<UpdateState>({ kind: 'idle' })
   const [checked, setChecked] = useState(false)
   useEffect(() => on('updater.state', setState), [])
@@ -77,6 +81,10 @@ function Updates({ onChecked }: { onChecked: () => void }) {
     onChecked()
   }
   const install = () => void call('runtime', 'updater.install', {}).catch(() => setState({ kind: 'error', message: CHECK_FAILED }))
+  return { state, checked, check, install }
+}
+
+function Updates({ state, checked, check, install }: ReturnType<typeof useUpdateCheck>) {
   const text = updateText(state, checked)
 
   return (
@@ -281,6 +289,7 @@ export default function Settings() {
   const library = useLibrary()
   const optionHeld = useOptionHeld(target.page === 'about')
   const [updater, setUpdater, reloadUpdater] = useUpdaterPreferences()
+  const updateCheck = useUpdateCheck(reloadUpdater)
   const apiVersion = info?.apiVersion ?? '0.0.0'
 
   // Opening the Library asks for a fresh catalog.
@@ -351,7 +360,7 @@ export default function Settings() {
   }
   const about = info
     ? [
-        { label: updater ? lastCheckedText(updater.lastChecked) : 'Updates', value: <Updates onChecked={reloadUpdater} /> },
+        { label: updater ? lastCheckedText(updater.lastChecked) : 'Updates', value: <Updates {...updateCheck} /> },
         ...(updater
           ? [
               // The kit's About value is an inline span: the flex wrapper gives the Switch its size.
