@@ -1,5 +1,5 @@
 import type { IconProps } from '@just-notch/sdk'
-import { cn, FluidHoverHighlight, useFluidHover, useRegisterFluidHoverItem } from '@justanarthur/modo-ui'
+import { cn, FluidHoverHighlight, Tooltip, useFluidHover, useRegisterFluidHoverItem } from '@justanarthur/modo-ui'
 import { type ComponentType, type CSSProperties, useEffect, useRef } from 'react'
 import { useEdgeFade } from './edge-fade'
 import { type StripLayout, TAB_ICON } from './geometry'
@@ -27,6 +27,7 @@ function TabButton({ tab, index, selected, lit, register, onSelect }: TabButtonP
   useRegisterFluidHoverItem(register, index, ref)
   const Icon = tab.icon
   return (
+    <Tooltip content={tab.label} side="bottom">
     <button
       ref={ref}
       type="button"
@@ -43,6 +44,7 @@ function TabButton({ tab, index, selected, lit, register, onSelect }: TabButtonP
     >
       <Icon size={TAB_ICON.size} strokeWidth={lit ? TAB_ICON.lit : TAB_ICON.stroke} className="transition-[stroke-width] duration-fast" />
     </button>
+    </Tooltip>
   )
 }
 

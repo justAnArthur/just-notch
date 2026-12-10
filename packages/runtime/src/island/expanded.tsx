@@ -1,5 +1,5 @@
 import type { ScreenGeometry } from '@just-notch/bridge-schema'
-import { Button, SizeProvider } from '@justanarthur/modo-ui'
+import { Button, cn, Separator, SizeProvider, Tooltip } from '@justanarthur/modo-ui'
 import { Settings as SettingsIcon } from 'lucide-react'
 import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { type ActivityEntry, SETTINGS_TAB, type Snap } from '../activity/reducer'
@@ -115,17 +115,21 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
           ) : (
             <div className="flex-1" />
           )}
-          <div className="flex shrink-0 items-center pl-1">
-            <Button
-              variant="ghost"
-              size="icon-compact"
-              aria-label="Settings"
-              aria-pressed={settings}
-              className={settings ? 'text-foreground' : undefined}
-              onClick={() => (settings ? select(tabs[0]?.id) : select(SETTINGS_TAB))}
-            >
-              <SettingsIcon size={TAB_ICON.size} strokeWidth={settings ? TAB_ICON.lit : TAB_ICON.stroke} />
-            </Button>
+          {/* Apart from the widgets past a hairline, but selected like one of them: the same pill. */}
+          <div className="flex shrink-0 items-center gap-1 pl-1">
+            {tabs.length > 0 && <Separator orientation="vertical" className="h-4" />}
+            <Tooltip content="Settings" side="bottom">
+              <Button
+                variant="ghost"
+                size="icon-compact"
+                aria-label="Settings"
+                aria-pressed={settings}
+                className={cn('rounded-lg', settings && 'bg-active text-foreground hover:bg-active')}
+                onClick={() => (settings ? select(tabs[0]?.id) : select(SETTINGS_TAB))}
+              >
+                <SettingsIcon size={TAB_ICON.size} strokeWidth={settings ? TAB_ICON.lit : TAB_ICON.stroke} />
+              </Button>
+            </Tooltip>
           </div>
         </div>
       </SizeProvider>
