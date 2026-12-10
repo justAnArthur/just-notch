@@ -1,5 +1,5 @@
 import type { ScreenGeometry } from '@just-notch/bridge-schema'
-import { Button, cn, Separator, SizeProvider, Tooltip } from '@justanarthur/modo-ui'
+import { cn, Separator, SizeProvider, Tooltip } from '@justanarthur/modo-ui'
 import { Settings as SettingsIcon } from 'lucide-react'
 import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { type ActivityEntry, SETTINGS_TAB, type Snap } from '../activity/reducer'
@@ -10,7 +10,7 @@ import Settings from '../settings/settings'
 import { useEdgeFade } from './edge-fade'
 import { type Shape, STRIP_INSET, stripLayout, TAB_ICON } from './geometry'
 import { rememberEmpty, tabsOf } from './tab-order'
-import TabStrip from './tabs'
+import TabStrip, { TAB_BUTTON } from './tabs'
 
 /** Moves the selection `delta` tabs, round from settings back to the first; true when it moved. */
 export type TabStep = (delta: number) => boolean
@@ -117,18 +117,17 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
           )}
           {/* Apart from the widgets past a hairline, but selected like one of them: the same pill. */}
           <div className="flex shrink-0 items-center gap-1 pl-1">
-            {tabs.length > 0 && <Separator orientation="vertical" className="h-4" />}
+            {tabs.length > 0 && <Separator orientation="vertical" className="h-4 self-center" />}
             <Tooltip content="Settings" side="bottom">
-              <Button
-                variant="ghost"
-                size="icon-compact"
+              <button
+                type="button"
                 aria-label="Settings"
                 aria-pressed={settings}
-                className={cn('rounded-lg', settings && 'bg-active text-foreground hover:bg-active')}
+                className={cn(TAB_BUTTON, settings ? 'bg-active text-foreground' : 'text-muted-foreground hover:bg-hover hover:text-foreground')}
                 onClick={() => (settings ? select(tabs[0]?.id) : select(SETTINGS_TAB))}
               >
                 <SettingsIcon size={TAB_ICON.size} strokeWidth={settings ? TAB_ICON.lit : TAB_ICON.stroke} />
-              </Button>
+              </button>
             </Tooltip>
           </div>
         </div>

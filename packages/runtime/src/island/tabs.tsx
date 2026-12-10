@@ -13,6 +13,10 @@ export interface Tab {
   view: ComponentType
 }
 
+/** An icon tab's button: the widget tabs' and the settings button's, so both look and light alike. */
+export const TAB_BUTTON =
+  'relative z-10 flex h-7 w-7.5 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none transition-[color] duration-fast focus-visible:ring-1 focus-visible:ring-focus-ring'
+
 interface TabButtonProps {
   tab: Tab
   index: number
@@ -36,10 +40,7 @@ function TabButton({ tab, index, selected, lit, register, onSelect }: TabButtonP
       aria-label={tab.label}
       tabIndex={selected ? 0 : -1}
       data-fluid-hover-index={index}
-      className={cn(
-        'relative z-10 flex h-7 w-7.5 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none transition-[color] duration-fast focus-visible:ring-1 focus-visible:ring-focus-ring',
-        lit ? 'text-foreground' : 'text-muted-foreground',
-      )}
+      className={cn(TAB_BUTTON, lit ? 'text-foreground' : 'text-muted-foreground')}
       onClick={() => onSelect(index)}
     >
       <Icon size={TAB_ICON.size} strokeWidth={lit ? TAB_ICON.lit : TAB_ICON.stroke} className="transition-[stroke-width] duration-fast" />
