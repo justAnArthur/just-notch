@@ -272,7 +272,11 @@ public final class RecentFilesService: NotchService {
             }
             let isDownloads = folders.contains { $0.url == folder && $0.source == .downloads }
             let isScreenshots = folders.contains { $0.url == folder && $0.source == .screenshots }
+            // Firefox and its forks (Zen) put an empty file under the final name beside `name.part` while downloading,
+            // replaced when it finishes: it isn't a download yet, and opening it opens nothing.
+            let placeholders = isDownloads ? Set(entries.filter { partialExtensions.contains($0.pathExtension.lowercased()) }.map { $0.deletingPathExtension().path }) : []
             for url in entries {
+                if placeholders.contains(url.path) { continue }
                 guard let values = try? url.resourceValues(forKeys: Set(keys)) else { continue }
                 let path = url.path
                 if isDownloads, partialExtensions.contains(url.pathExtension.lowercased()) {
