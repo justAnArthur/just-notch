@@ -13,10 +13,10 @@
     "@just-notch/bridge-schema": "workspace:*"
   },
   "peerDependencies": {
-    "@justanarthur/modo-ui": "^2.2.0",
+    "@justanarthur/modo-ui": "^3.1.0",
     "react": ">=19"
   },
   "devDependencies": {
-    "@justanarthur/modo-ui": "^2.2.0"
+    "@justanarthur/modo-ui": "^3.1.0"
   }
 }
