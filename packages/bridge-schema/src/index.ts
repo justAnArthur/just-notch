@@ -177,7 +177,7 @@ export interface HideWhen {
  * its result previews, 1.4 `windows`, 1.5 `hotkeys` and clipboard retention, 1.6
  * search action shortcuts, `stay` and number keys.
  */
-export const API_VERSION = '1.12.0'
+export const API_VERSION = '1.13.0'
 
 interface Version {
   major: number
