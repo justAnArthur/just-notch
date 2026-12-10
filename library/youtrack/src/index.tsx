@@ -134,7 +134,8 @@ function Results({ result, label, baseUrl, onOpen, onRetry }: ResultsProps) {
 }
 
 function Issues() {
-  const { call } = usePlugin()
+  const { call, openSettings } = usePlugin()
+  const layout = useSheet()
   const connection = useConnection()
   const [searches] = useStorage<SavedSearch[]>(SEARCHES, DEFAULT_SEARCHES)
   const [tab, setTab] = useStorage(TAB, '0')
@@ -152,7 +153,9 @@ function Issues() {
       <Widget.Message
         icon={Link}
         title="Connect YouTrack"
-        description="Add your instance URL and a permanent token in Settings › YouTrack."
+        description="Add your instance URL and a permanent token to see your issues."
+        onAction={openSettings}
+        layout={layout}
       />
     )
 
