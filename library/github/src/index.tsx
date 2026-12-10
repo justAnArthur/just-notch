@@ -128,9 +128,10 @@ function Header({ inbox, error }: { inbox: Inbox; error?: string }) {
 function View() {
   const { status, inbox, error } = state.use()
   const layout = useSheet()
+  const { openSettings } = usePlugin()
 
   if (status === 'signed-out')
-    return <Widget.Message icon={KeyRound} title="Connect GitHub" description="Add a personal access token in the GitHub plugin's settings." />
+    return <Widget.Message icon={KeyRound} title="Connect GitHub" description="Add a personal access token to see your reviews and pull requests." onAction={openSettings} layout={layout} />
   if (!inbox && status === 'error')
     return (
       <Widget.Message
