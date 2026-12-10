@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@justanarthur/modo-ui": "^3.1.0",
-    "@justanarthur/modo-ui-notch": "^0.9.0",
+    "@justanarthur/modo-ui-notch": "^0.10.0",
     "@just-notch/cli": "workspace:*",
     "@types/react": "^19.2.0",
     "react": "^19.2.0"
