@@ -170,13 +170,18 @@ function View() {
           <Header inbox={inbox} error={error} />
           <Summary inbox={inbox} failing={failing} />
         </div>
+        {/* Each column scrolls out of flow, so a long list never makes the view taller than the island. */}
         <div className="grid min-h-0 flex-1 grid-cols-2 gap-5">
-          <div className="min-h-0 overflow-y-auto modo-scrollbar-hide">
-            <Reviews inbox={inbox} />
+          <div className="relative">
+            <div className="absolute inset-0 overflow-y-auto modo-scrollbar-hide">
+              <Reviews inbox={inbox} />
+            </div>
           </div>
-          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto border-l border-modo-border pl-5 modo-scrollbar-hide">
-            <Mine inbox={inbox} />
-            <Issues inbox={inbox} />
+          <div className="relative border-l border-modo-border">
+            <div className="absolute inset-0 flex flex-col gap-3 overflow-y-auto pl-5 modo-scrollbar-hide">
+              <Mine inbox={inbox} />
+              <Issues inbox={inbox} />
+            </div>
           </div>
         </div>
       </Widget.Sheet>
