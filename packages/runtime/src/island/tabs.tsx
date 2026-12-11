@@ -32,19 +32,19 @@ function TabButton({ tab, index, selected, lit, register, onSelect }: TabButtonP
   const Icon = tab.icon
   return (
     <Tooltip content={tab.label} side="bottom">
-    <button
-      ref={ref}
-      type="button"
-      role="tab"
-      aria-selected={selected}
-      aria-label={tab.label}
-      tabIndex={selected ? 0 : -1}
-      data-fluid-hover-index={index}
-      className={cn(TAB_BUTTON, lit ? 'text-foreground' : 'text-muted-foreground')}
-      onClick={() => onSelect(index)}
-    >
-      <Icon size={TAB_ICON.size} strokeWidth={lit ? TAB_ICON.lit : TAB_ICON.stroke} className="transition-[stroke-width] duration-fast" />
-    </button>
+      <button
+        ref={ref}
+        type="button"
+        role="tab"
+        aria-selected={selected}
+        aria-label={tab.label}
+        tabIndex={selected ? 0 : -1}
+        data-fluid-hover-index={index}
+        className={cn(TAB_BUTTON, lit ? 'text-foreground' : 'text-muted-foreground')}
+        onClick={() => onSelect(index)}
+      >
+        <Icon size={TAB_ICON.size} strokeWidth={lit ? TAB_ICON.lit : TAB_ICON.stroke} className="transition-[stroke-width] duration-fast" />
+      </button>
     </Tooltip>
   )
 }

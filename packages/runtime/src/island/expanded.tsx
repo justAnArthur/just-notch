@@ -1,5 +1,5 @@
 import type { ScreenGeometry } from '@just-notch/bridge-schema'
-import { cn, Separator, SizeProvider, Tooltip } from '@justanarthur/modo-ui'
+import { cn, Separator, SizeProvider, Tooltip, TooltipProvider } from '@justanarthur/modo-ui'
 import { Settings as SettingsIcon } from 'lucide-react'
 import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { type ActivityEntry, SETTINGS_TAB, type Snap } from '../activity/reducer'
@@ -109,6 +109,8 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
   return (
     <div className="absolute inset-0 flex flex-col">
       <SizeProvider size="compact">
+        {/* One provider for the header: moving along the tabs shows each name at once after the first. */}
+        <TooltipProvider>
         <div className="flex shrink-0 items-center" style={{ height: geometry.notch.h, paddingInline: STRIP_INSET }}>
           {tabs.length > 0 ? (
             <TabStrip tabs={tabs} selected={index} layout={layout} onSelect={(i) => select(tabs[i]?.id)} />
@@ -131,6 +133,7 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
             </Tooltip>
           </div>
         </div>
+        </TooltipProvider>
       </SizeProvider>
       <div className="flex min-h-0 flex-1 flex-col">
         {/* The bottom inset matches the sides' (INSET), so the content sits evenly in the outline. It is padding
