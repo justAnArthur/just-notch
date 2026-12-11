@@ -97,7 +97,8 @@ interface ResultsProps {
 }
 
 function Results({ result, label, baseUrl, onOpen, onRetry }: ResultsProps) {
-  const tall = useSheet() === 'tall'
+  const layout = useSheet()
+  const tall = layout === 'tall'
   if (!result) return <Loading />
   if ('error' in result)
     return (
@@ -105,9 +106,10 @@ function Results({ result, label, baseUrl, onOpen, onRetry }: ResultsProps) {
         icon={KeyRound}
         {...ERROR_TEXT[result.error]}
         actions={result.error === 'network' && <AllowHost baseUrl={baseUrl} onAllowed={onRetry} />}
+        layout={layout}
       />
     )
-  if (!result.issues.length) return <Widget.Message icon={ListChecks} title="No issues" description="Nothing matches this search." />
+  if (!result.issues.length) return <Widget.Message icon={ListChecks} title="No issues" description="Nothing matches this search." layout={layout} />
 
   const shown = tall ? result.issues : result.issues.slice(0, FIT_ROWS)
   const more = result.issues.length - shown.length
