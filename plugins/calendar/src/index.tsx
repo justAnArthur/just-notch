@@ -75,7 +75,7 @@ function Trailing() {
 
 function TrailingFigure({ event }: { event: AgendaEvent }) {
   const left = useLeft(event, MINUTE)
-  return <span className="text-caption weight-semibold text-foreground tabular-nums">{left > 0 ? formatShort(left / SECOND) : 'now'}</span>
+  return <span className="text-modo-caption weight-modo-semibold text-modo-foreground tabular-nums">{left > 0 ? formatShort(left / SECOND) : 'now'}</span>
 }
 
 /** The split bubble: a ring in the calendar's color that empties as the start nears, with the minutes to go inside. */

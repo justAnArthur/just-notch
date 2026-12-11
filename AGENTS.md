@@ -23,7 +23,7 @@ just-notch is `apps/notch` in the just-apps monorepo and builds only inside a ju
 
 - The page is served from `notch://app/` (prod) or the Vite dev server (dev). Plugins live under `<origin>/plugins/<id>/` (same origin, so ES modules load without CORS).
 - Shared modules via import map, emitted by the runtime build to `shared/`: `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, `motion`, `motion/react`, `@justanarthur/modo-ui`, `@justanarthur/modo-ui-notch`, `@just-notch/sdk`. Plugin builds mark exactly these external. Plugins import modo-ui and the kit from their barrels only.
-- Plugin UI comes from the notch kit (`@justanarthur/modo-ui-notch`): a plugin maps host topics onto a kit block and its parts (`.Leading` / `.Trailing` / `.Minimal` / flash). New visuals go into the kit in the modo repo, not into a plugin.
+- Plugin UI comes from the notch kit (`@justanarthur/modo-ui-notch`): a plugin maps host topics onto a kit block and its parts (`.Leading` / `.Trailing` / `.Minimal` / flash). New visuals go into the kit in the modo repo, not into a plugin. A connect or empty state is a `Widget.Message` whose `onAction` is `ctx.openSettings` (API 1.13): it opens the plugin's own settings page.
 - Plugin API version: bridge-schema `API_VERSION` (mirrored as `Semver.apiVersion` in NotchServices `Plugins/SemverRange.swift`), not the app version: minor for an addition to the bridge or the SDK, major for a break. User and library plugins whose `engines.notch` doesn't admit it are listed with `incompatible` and never loaded; built-in plugins ship with the app and aren't checked. `satisfies` / `compareVersions` exist in both languages and run `packages/bridge-schema/test/semver-cases.json`. `notch create` scaffolds `^API_VERSION`.
 - A plugin folder: `manifest.json` (bridge-schema `PluginManifest`), `dist/index.js` (default export = `definePlugin(...)`), optional `dist/index.css` (UnoCSS with `@justanarthur/modo-ui/unocss` preset over the plugin's sources).
 - The island is always on true black: the `--island` token (runtime `tokens/island.css`) and the `.island` scope pin dark and lift the modo-ui surface ladder from it.
@@ -39,7 +39,7 @@ just-notch is `apps/notch` in the just-apps monorepo and builds only inside a ju
 
 ## styling
 
-modo-ui rules apply (see its AGENTS.md / DESIGN.md in github.com/justAnArthur/modo, `ui/`): tokens only through its utilities (`bg-surface-N`, `text-<role>`, `text-muted-foreground`, `bg-hover`, `spring.*` from motion tiers), no arbitrary color/type/radius/shadow/motion values, no inline style for visuals. Arbitrary values are fine for layout geometry. Missing a step? Add a token in `tokens/*.css`.
+modo-ui rules apply (see its AGENTS.md / DESIGN.md in github.com/justAnArthur/modo, `ui/`): tokens only through its utilities (`bg-surface-N`, `text-<role>`, `text-modo-muted-foreground`, `bg-modo-hover`, `spring.*` from motion tiers), no arbitrary color/type/radius/shadow/motion values, no inline style for visuals. Arbitrary values are fine for layout geometry. Missing a step? Add a token in `tokens/*.css`.
 
 ## code style
 

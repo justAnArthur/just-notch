@@ -100,15 +100,15 @@ export function ActionPanel({ row, listed, filter, mode, selected, onSelect, onR
     <div
       role="dialog"
       aria-label={`Actions for ${row.title}`}
-      className="absolute flex flex-col bg-surface-2 text-foreground shadow-2xl ring-1 ring-white/10 ring-inset"
+      className="absolute flex flex-col bg-modo-surface-2 text-modo-foreground shadow-2xl ring-1 ring-white/10 ring-inset"
       style={{ right: SHEET_PAD, bottom: SHEET_PAD, width: PANEL_W, height: panelHeight(listed), padding: PANEL_PAD, borderRadius: PANEL_RADIUS }}
     >
-      <p className="flex shrink-0 items-center truncate px-2.5 text-caption text-muted-foreground" style={{ height: PANEL_HEADER_H }}>
+      <p className="flex shrink-0 items-center truncate px-2.5 text-modo-caption text-modo-muted-foreground" style={{ height: PANEL_HEADER_H }}>
         <span className="truncate">{row.answer ? 'Actions' : row.title}</span>
       </p>
       <div ref={list} role="listbox" aria-label="Actions" className="min-h-0 flex-1">
         {listed.length === 0 && (
-          <p className="flex items-center px-2.5 text-muted-foreground" style={{ height: PANEL_ROW_H }}>
+          <p className="flex items-center px-2.5 text-modo-muted-foreground" style={{ height: PANEL_ROW_H }}>
             No actions match.
           </p>
         )}
@@ -123,14 +123,14 @@ export function ActionPanel({ row, listed, filter, mode, selected, onSelect, onR
                 role="option"
                 aria-selected={active}
                 data-selected={active || undefined}
-                className="flex cursor-default items-center gap-2.5 px-2.5 aria-selected:bg-surface-3"
+                className="flex cursor-default items-center gap-2.5 px-2.5 aria-selected:bg-modo-surface-3"
                 style={{ height: PANEL_ROW_H, borderRadius: PANEL_ROW_RADIUS }}
                 onPointerMove={() => !active && onSelect(i)}
                 onClick={() => onRun(item)}
               >
-                <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">{Icon && <Icon className="size-4" />}</span>
+                <span className="flex size-4 shrink-0 items-center justify-center text-modo-muted-foreground">{Icon && <Icon className="size-4" />}</span>
                 <span className="min-w-0 flex-1 truncate">{item.action.title}</span>
-                {key && <span className="shrink-0 text-caption text-muted-foreground">{key}</span>}
+                {key && <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{key}</span>}
               </div>
             </div>
           )
@@ -143,24 +143,24 @@ export function ActionPanel({ row, listed, filter, mode, selected, onSelect, onR
 
 /** The panel's bottom line, with a caret: what's typed into the filter, the alias, or the hotkey prompt. */
 function SearchLine({ row, filter, mode }: { row: Row; filter: string; mode: PanelMode }) {
-  const caret = <span className="ml-px inline-block h-4 w-px animate-pulse bg-foreground align-middle" />
+  const caret = <span className="ml-px inline-block h-4 w-px animate-pulse bg-modo-foreground align-middle" />
   let content
   if (mode.kind === 'alias')
     content = (
       <>
-        <span className="shrink-0 text-muted-foreground">Alias</span>
+        <span className="shrink-0 text-modo-muted-foreground">Alias</span>
         <span className="min-w-0 flex-1 truncate">
           {mode.draft}
           {caret}
         </span>
-        <span className="shrink-0 text-caption text-muted-foreground">↩ Save</span>
+        <span className="shrink-0 text-modo-caption text-modo-muted-foreground">↩ Save</span>
       </>
     )
   else if (mode.kind === 'hotkey')
     content = (
       <>
-        <span className="min-w-0 flex-1 truncate text-muted-foreground">Press a hotkey for {row.title}…</span>
-        <span className="shrink-0 text-caption text-muted-foreground">⌫ Remove</span>
+        <span className="min-w-0 flex-1 truncate text-modo-muted-foreground">Press a hotkey for {row.title}…</span>
+        <span className="shrink-0 text-modo-caption text-modo-muted-foreground">⌫ Remove</span>
       </>
     )
   else
@@ -170,7 +170,7 @@ function SearchLine({ row, filter, mode }: { row: Row; filter: string; mode: Pan
         {caret}
       </span>
     ) : (
-      <span className="min-w-0 flex-1 truncate text-muted-foreground">
+      <span className="min-w-0 flex-1 truncate text-modo-muted-foreground">
         {caret}
         Search actions…
       </span>

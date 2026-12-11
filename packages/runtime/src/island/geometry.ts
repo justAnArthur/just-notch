@@ -46,8 +46,8 @@ export const TAB_ICON = { size: 16, stroke: 1.75, lit: 2 } as const
 export const STRIP_INSET = INSET - (TAB_W - TAB_ICON.size) / 2
 /** Kept free on each side of the notch. */
 const NOTCH_GAP = 8
-/** The settings button (size-7) and its gap, at the far right of the header. */
-const GEAR_W = 32
+/** The settings button (a tab's 30 px), the hairline before it and their gaps, at the far right of the header. */
+const GEAR_W = 40
 
 export interface StripLayout {
   /** Tabs in the left wing; the rest follow in the right one. */

@@ -135,7 +135,7 @@ function RootSources({ store }: { store: LauncherStore }) {
   const save = (next: typeof sections) => store.update((prefs) => ({ ...prefs, sections: next }))
   return (
     <List.Section title="Root search">
-      <p className="px-3 text-caption text-muted-foreground">The best result from any of them comes first; between two as good, the higher source wins. A source turned off still answers inside its own scope.</p>
+      <p className="px-3 text-modo-caption text-modo-muted-foreground">The best result from any of them comes first; between two as good, the higher source wins. A source turned off still answers inside its own scope.</p>
       {sections.map((section, i) => (
         <List.Row key={section.id} label={title(section.id)}>
           <span className="flex items-center gap-1">
@@ -236,7 +236,7 @@ function Fallbacks({ store }: { store: LauncherStore }) {
   }
   return (
     <List.Section title="Fallback searches">
-      <p className="px-3 text-caption text-muted-foreground">Last in every search: the first one beside other results, the first three when nothing else matches.</p>
+      <p className="px-3 text-modo-caption text-modo-muted-foreground">Last in every search: the first one beside other results, the first three when nothing else matches.</p>
       {fallbacks.map((f, i) => (
         <List.Row key={f.id} label={f.title} description={f.url}>
           <span className="flex items-center gap-1">

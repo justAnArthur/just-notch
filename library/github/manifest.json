@@ -14,6 +14,6 @@
     "api.github.com"
   ],
   "engines": {
-    "notch": "^1.1.0"
+    "notch": "^1.14.0"
   }
 }

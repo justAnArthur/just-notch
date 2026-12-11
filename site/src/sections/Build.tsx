@@ -22,7 +22,7 @@ const SOURCE = `import { Button } from '@justanarthur/modo-ui'
 import { definePlugin, usePlugin } from '@just-notch/sdk'
 
 function Hello() {
-  return <p className="text-subtitle px-4 py-2">Hello from My Plugin</p>
+  return <p className="text-modo-subtitle px-4 py-2">Hello from My Plugin</p>
 }
 
 function Widget() {

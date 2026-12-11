@@ -1,5 +1,5 @@
 import type { IconProps } from '@just-notch/sdk'
-import { cn, FluidHoverHighlight, useFluidHover, useRegisterFluidHoverItem } from '@justanarthur/modo-ui'
+import { cn, FluidHoverHighlight, Tooltip, useFluidHover, useRegisterFluidHoverItem } from '@justanarthur/modo-ui'
 import { type ComponentType, type CSSProperties, useEffect, useRef } from 'react'
 import { useEdgeFade } from './edge-fade'
 import { type StripLayout, TAB_ICON } from './geometry'
@@ -12,6 +12,10 @@ export interface Tab {
   icon: ComponentType<IconProps>
   view: ComponentType
 }
+
+/** An icon tab's button: the widget tabs' and the settings button's, so both look and light alike. */
+export const TAB_BUTTON =
+  'relative z-10 flex h-7 w-7.5 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none transition-[color] duration-modo-fast focus-visible:ring-1 focus-visible:ring-modo-focus-ring'
 
 interface TabButtonProps {
   tab: Tab
@@ -27,22 +31,21 @@ function TabButton({ tab, index, selected, lit, register, onSelect }: TabButtonP
   useRegisterFluidHoverItem(register, index, ref)
   const Icon = tab.icon
   return (
-    <button
-      ref={ref}
-      type="button"
-      role="tab"
-      aria-selected={selected}
-      aria-label={tab.label}
-      tabIndex={selected ? 0 : -1}
-      data-fluid-hover-index={index}
-      className={cn(
-        'relative z-10 flex h-7 w-7.5 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none transition-[color] duration-fast focus-visible:ring-1 focus-visible:ring-focus-ring',
-        lit ? 'text-foreground' : 'text-muted-foreground',
-      )}
-      onClick={() => onSelect(index)}
-    >
-      <Icon size={TAB_ICON.size} strokeWidth={lit ? TAB_ICON.lit : TAB_ICON.stroke} className="transition-[stroke-width] duration-fast" />
-    </button>
+    <Tooltip content={tab.label} side="bottom">
+      <button
+        ref={ref}
+        type="button"
+        role="tab"
+        aria-selected={selected}
+        aria-label={tab.label}
+        tabIndex={selected ? 0 : -1}
+        data-fluid-hover-index={index}
+        className={cn(TAB_BUTTON, lit ? 'text-modo-foreground' : 'text-modo-muted-foreground')}
+        onClick={() => onSelect(index)}
+      >
+        <Icon size={TAB_ICON.size} strokeWidth={lit ? TAB_ICON.lit : TAB_ICON.stroke} className="transition-[stroke-width] duration-modo-fast" />
+      </button>
+    </Tooltip>
   )
 }
 
@@ -94,14 +97,14 @@ export default function TabStrip({ tabs, selected, layout, onSelect }: TabStripP
       role="tablist"
       aria-label="Widgets"
       data-tab-strip
-      className="edge-fade edge-fade-notch relative h-full min-w-0 flex-1 overflow-x-auto overflow-y-hidden scrollbar-hide"
+      className="edge-fade edge-fade-notch relative h-full min-w-0 flex-1 overflow-x-auto overflow-y-hidden modo-scrollbar-hide"
       style={holes}
       onMouseMove={hover.handlers.onMouseMove}
       onMouseEnter={hover.handlers.onMouseEnter}
       onMouseLeave={hover.handlers.onMouseLeave}
     >
       <div className="flex h-full w-max min-w-full items-center">
-        {rect && <FluidHoverHighlight rect={rect} session={0} className="rounded-lg bg-active" transition={motionScale.micro} />}
+        {rect && <FluidHoverHighlight rect={rect} session={0} className="rounded-lg bg-modo-active" transition={motionScale.micro} />}
         <FluidHoverHighlight hover={hover} hidden={hover.activeIndex === selected} className="rounded-lg" />
         {tabs.slice(0, layout.before).map(button)}
         <div aria-hidden className="h-full shrink-0 grow" style={{ minWidth: layout.spacer }} />

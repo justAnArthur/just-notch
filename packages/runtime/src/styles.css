@@ -1,3 +1,5 @@
 @import '@justanarthur/modo-ui/styles.css';
+/* modo-ui 3's variable names, for plugins built before API 1.14: their CSS reads var(--muted-foreground) and the rest. */
+@import '@justanarthur/modo-ui/compat.css';
 @import '@justanarthur/modo-ui-notch/styles.css';
 @import './tokens/island.css';

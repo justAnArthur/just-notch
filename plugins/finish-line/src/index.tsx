@@ -47,7 +47,7 @@ function Expanded() {
       <WidgetHeader icon={SquareTerminal}>{tasks.length === 1 ? 'Running' : `${tasks.length} running`}</WidgetHeader>
       {tasks.map((task) => (
         <WidgetRow key={task.id} leading={formatElapsed((now - task.startedAt) / 1000)}>
-          <span className="font-mono">{task.title}</span>
+          <span className="font-modo-mono">{task.title}</span>
         </WidgetRow>
       ))}
     </Widget>
@@ -71,7 +71,7 @@ function endFlash(ctx: PluginContext, title: string, status: number, seconds: nu
       <IslandFlash
         tone={ok ? 'success' : 'error'}
         icon={<Icon size={20} strokeWidth={1.75} />}
-        title={<span className="font-mono">{title}</span>}
+        title={<span className="font-modo-mono">{title}</span>}
         caption={caption}
         action={
           app ? (
@@ -138,7 +138,7 @@ function Settings() {
             <>
               Add this line to <code>~/.zshrc</code>, then open a new terminal. Commands that run longer than 10 seconds show beside the notch; <code>notch run &lt;command&gt;</code> reports any command, and{' '}
               <code>notch done</code> flashes from a script.
-              <code className="mt-2 block select-all break-all rounded bg-black/30 px-2 py-1 font-mono text-xs">{SOURCE_LINE}</code>
+              <code className="mt-2 block select-all break-all rounded bg-black/30 px-2 py-1 font-modo-mono text-xs">{SOURCE_LINE}</code>
             </>
           }
         >

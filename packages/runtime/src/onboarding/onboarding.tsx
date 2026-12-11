@@ -33,7 +33,7 @@ function Frame({ step, title, lead, children, next, onBack }: {
   const index = STEPS.indexOf(step)
   return (
     // The window's title bar is transparent over the top 28 px: Skip sits in it.
-    <main className="flex h-screen flex-col gap-4 px-10 pt-2 pb-8 text-foreground">
+    <main className="flex h-screen flex-col gap-4 px-10 pt-2 pb-8 text-modo-foreground">
       <header className="flex h-8 items-center justify-end">
         {step !== 'done' && (
           <Button variant="ghost" size="compact" onClick={finish}>
@@ -43,15 +43,15 @@ function Frame({ step, title, lead, children, next, onBack }: {
       </header>
       <section className="flex min-h-0 flex-1 flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="m-0 text-title weight-semibold">{title}</h1>
-          {lead && <p className="m-0 text-body text-muted-foreground">{lead}</p>}
+          <h1 className="m-0 text-modo-title weight-modo-semibold">{title}</h1>
+          {lead && <p className="m-0 text-modo-body text-modo-muted-foreground">{lead}</p>}
         </div>
         {children}
       </section>
       <footer className="flex items-center justify-between">
         <div className="flex gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={index + 1}>
           {STEPS.map((s, i) => (
-            <span key={s} className={`size-1.5 rounded-full ${i === index ? 'bg-foreground' : 'bg-muted-foreground/40'}`} />
+            <span key={s} className={`size-1.5 rounded-full ${i === index ? 'bg-modo-foreground' : 'bg-modo-muted-foreground/40'}`} />
           ))}
         </div>
         <div className="flex gap-2">
@@ -150,9 +150,9 @@ function Launcher({ onBack, onNext }: { onBack: () => void; onNext: () => void }
     >
       {launcher?.enabled !== false && (
         <div className="flex flex-1 flex-col items-center justify-center gap-3">
-          <Kbd className="text-title">{formatAccelerator(launcher?.shortcut ?? 'Alt+Space')}</Kbd>
+          <Kbd className="text-modo-title">{formatAccelerator(launcher?.shortcut ?? 'Alt+Space')}</Kbd>
           {launcher?.spotlightConflict && (
-            <p className="m-0 max-w-96 text-center text-caption text-muted-foreground">
+            <p className="m-0 max-w-96 text-center text-modo-caption text-modo-muted-foreground">
               Spotlight uses this shortcut too. Pick another in Settings › Launcher, or turn Spotlight's off in Keyboard Shortcuts.
             </p>
           )}
@@ -208,7 +208,7 @@ export default function Onboarding() {
         <Frame step={step} title="Just Notch puts your notch to work" next={<Button onClick={next}>Get started</Button>}>
           <div className="flex flex-1 flex-col items-center justify-center gap-4">
             <img src={appIcon} alt="" className="size-24" />
-            <p className="m-0 max-w-96 text-center text-body text-muted-foreground">
+            <p className="m-0 max-w-96 text-center text-modo-body text-modo-muted-foreground">
               What's playing, your next meeting and the weather live in the notch, and a launcher drops out of it. Four short steps.
             </p>
           </div>

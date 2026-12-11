@@ -46,7 +46,7 @@ function IssueRow({ issue }: { issue: Issue }) {
   return (
     <button
       type="button"
-      className="-mx-2 block rounded-md px-2 text-left hover:bg-hover focus-visible:bg-hover outline-none"
+      className="-mx-2 block rounded-md px-2 text-left hover:bg-modo-hover focus-visible:bg-modo-hover outline-none"
       onClick={() => void call('system.openUrl', { url: issue.url })}
     >
       <Widget.Row
@@ -59,7 +59,7 @@ function IssueRow({ issue }: { issue: Issue }) {
           </>
         }
       >
-        <span className="mr-2 tabular-nums text-muted-foreground">{issue.id}</span>
+        <span className="mr-2 tabular-nums text-modo-muted-foreground">{issue.id}</span>
         {issue.summary}
       </Widget.Row>
     </button>
@@ -97,7 +97,8 @@ interface ResultsProps {
 }
 
 function Results({ result, label, baseUrl, onOpen, onRetry }: ResultsProps) {
-  const tall = useSheet() === 'tall'
+  const layout = useSheet()
+  const tall = layout === 'tall'
   if (!result) return <Loading />
   if ('error' in result)
     return (
@@ -105,9 +106,10 @@ function Results({ result, label, baseUrl, onOpen, onRetry }: ResultsProps) {
         icon={KeyRound}
         {...ERROR_TEXT[result.error]}
         actions={result.error === 'network' && <AllowHost baseUrl={baseUrl} onAllowed={onRetry} />}
+        layout={layout}
       />
     )
-  if (!result.issues.length) return <Widget.Message icon={ListChecks} title="No issues" description="Nothing matches this search." />
+  if (!result.issues.length) return <Widget.Message icon={ListChecks} title="No issues" description="Nothing matches this search." layout={layout} />
 
   const shown = tall ? result.issues : result.issues.slice(0, FIT_ROWS)
   const more = result.issues.length - shown.length
@@ -116,7 +118,7 @@ function Results({ result, label, baseUrl, onOpen, onRetry }: ResultsProps) {
     <Widget.Section
       label={label}
       trailing={
-        <button type="button" className="hover:text-foreground" onClick={onOpen}>
+        <button type="button" className="hover:text-modo-foreground" onClick={onOpen}>
           {more > 0 ? `${more} more` : count}
         </button>
       }
@@ -134,7 +136,8 @@ function Results({ result, label, baseUrl, onOpen, onRetry }: ResultsProps) {
 }
 
 function Issues() {
-  const { call } = usePlugin()
+  const { call, openSettings } = usePlugin()
+  const layout = useSheet()
   const connection = useConnection()
   const [searches] = useStorage<SavedSearch[]>(SEARCHES, DEFAULT_SEARCHES)
   const [tab, setTab] = useStorage(TAB, '0')
@@ -152,7 +155,9 @@ function Issues() {
       <Widget.Message
         icon={Link}
         title="Connect YouTrack"
-        description="Add your instance URL and a permanent token in Settings › YouTrack."
+        description="Add your instance URL and a permanent token to see your issues."
+        onAction={openSettings}
+        layout={layout}
       />
     )
 

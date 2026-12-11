@@ -1,5 +1,5 @@
 import type { ScreenGeometry } from '@just-notch/bridge-schema'
-import { Button, SizeProvider } from '@justanarthur/modo-ui'
+import { cn, Separator, SizeProvider, Tooltip, TooltipProvider } from '@justanarthur/modo-ui'
 import { Settings as SettingsIcon } from 'lucide-react'
 import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { type ActivityEntry, SETTINGS_TAB, type Snap } from '../activity/reducer'
@@ -10,7 +10,7 @@ import Settings from '../settings/settings'
 import { useEdgeFade } from './edge-fade'
 import { type Shape, STRIP_INSET, stripLayout, TAB_ICON } from './geometry'
 import { rememberEmpty, tabsOf } from './tab-order'
-import TabStrip from './tabs'
+import TabStrip, { TAB_BUTTON } from './tabs'
 
 /** Moves the selection `delta` tabs, round from settings back to the first; true when it moved. */
 export type TabStep = (delta: number) => boolean
@@ -109,25 +109,31 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
   return (
     <div className="absolute inset-0 flex flex-col">
       <SizeProvider size="compact">
+        {/* One provider for the header: moving along the tabs shows each name at once after the first. */}
+        <TooltipProvider>
         <div className="flex shrink-0 items-center" style={{ height: geometry.notch.h, paddingInline: STRIP_INSET }}>
           {tabs.length > 0 ? (
             <TabStrip tabs={tabs} selected={index} layout={layout} onSelect={(i) => select(tabs[i]?.id)} />
           ) : (
             <div className="flex-1" />
           )}
-          <div className="flex shrink-0 items-center pl-1">
-            <Button
-              variant="ghost"
-              size="icon-compact"
-              aria-label="Settings"
-              aria-pressed={settings}
-              className={settings ? 'text-foreground' : undefined}
-              onClick={() => (settings ? select(tabs[0]?.id) : select(SETTINGS_TAB))}
-            >
-              <SettingsIcon size={TAB_ICON.size} strokeWidth={settings ? TAB_ICON.lit : TAB_ICON.stroke} />
-            </Button>
+          {/* Apart from the widgets past a hairline, but selected like one of them: the same pill. */}
+          <div className="flex shrink-0 items-center gap-1 pl-1">
+            {tabs.length > 0 && <Separator orientation="vertical" className="h-4 self-center" />}
+            <Tooltip content="Settings" side="bottom">
+              <button
+                type="button"
+                aria-label="Settings"
+                aria-pressed={settings}
+                className={cn(TAB_BUTTON, settings ? 'bg-modo-active text-modo-foreground' : 'text-modo-muted-foreground hover:bg-modo-hover hover:text-modo-foreground')}
+                onClick={() => (settings ? select(tabs[0]?.id) : select(SETTINGS_TAB))}
+              >
+                <SettingsIcon size={TAB_ICON.size} strokeWidth={settings ? TAB_ICON.lit : TAB_ICON.stroke} />
+              </button>
+            </Tooltip>
           </div>
         </div>
+        </TooltipProvider>
       </SizeProvider>
       <div className="flex min-h-0 flex-1 flex-col">
         {/* The bottom inset matches the sides' (INSET), so the content sits evenly in the outline. It is padding
@@ -138,7 +144,7 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
           data-island-content
           // On the first snap a vertical swipe moves the island (down to the tall snap, where the view fits), not this.
           data-swipe-through={fills ? undefined : ''}
-          className="edge-fade edge-fade-y relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-1 pb-5 scrollbar-hide"
+          className="edge-fade edge-fade-y relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-1 pb-5 modo-scrollbar-hide"
         >
           {/* A tab fills the snap's fixed height, so a short view centres in it (a widget centres itself) instead of
               leaving the bottom empty; a long one scrolls. */}
@@ -148,7 +154,7 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
             ) : tab ? (
               <PluginView key={tab.id} plugin={tab.plugin} view={tab.view} />
             ) : (
-              <div className="flex h-24 items-center justify-center text-caption text-muted-foreground">Nothing here yet</div>
+              <div className="flex h-24 items-center justify-center text-modo-caption text-modo-muted-foreground">Nothing here yet</div>
             )}
           </div>
         </div>

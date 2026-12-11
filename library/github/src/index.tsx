@@ -24,7 +24,6 @@ const ALERTS = 'alerts'
 const NEW_TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=repo,read:org&description=Just%20Notch'
 const MINUTE = 60_000
 const FIT_ROWS = 4
-const TALL_ROWS = 8
 
 type Every = '1' | '2' | '5' | '15'
 type AlertSettings = Record<AlertKind, boolean>
@@ -42,9 +41,9 @@ const state = signal<State>({ status: 'loading' })
 let refresh = () => {}
 
 const CHECKS_COLOR: Record<Checks, string> = {
-  success: 'var(--status-success)',
-  failure: 'var(--status-error)',
-  pending: 'var(--status-warning)',
+  success: 'var(--modo-ui-status-success)',
+  failure: 'var(--modo-ui-status-error)',
+  pending: 'var(--modo-ui-status-warning)',
   none: 'transparent',
 }
 
@@ -56,7 +55,7 @@ function useOpen() {
 function Item({ url, leading, color, trailing, children }: { url: string; leading: ReactNode; color?: string; trailing?: ReactNode; children: ReactNode }) {
   const open = useOpen()
   return (
-    <button type="button" className="-mx-1.5 block w-[calc(100%+0.75rem)] rounded-md px-1.5 text-left hover:bg-hover" onClick={() => open(url)}>
+    <button type="button" className="-mx-1.5 block w-[calc(100%+0.75rem)] rounded-md px-1.5 text-left hover:bg-modo-hover" onClick={() => open(url)}>
       <Widget.Row leading={leading} color={color} trailing={trailing}>
         {children}
       </Widget.Row>
@@ -66,8 +65,8 @@ function Item({ url, leading, color, trailing, children }: { url: string; leadin
 
 function ReviewGlyph({ pr }: { pr: PullRequest }) {
   if (pr.draft) return <GitPullRequestDraft size={12} strokeWidth={1.5} aria-label="Draft" />
-  if (pr.review === 'approved') return <Check size={12} strokeWidth={1.5} className="text-success" aria-label="Approved" />
-  if (pr.review === 'changes') return <MessageSquareDiff size={12} strokeWidth={1.5} className="text-warning" aria-label="Changes requested" />
+  if (pr.review === 'approved') return <Check size={12} strokeWidth={1.5} className="text-modo-status-success" aria-label="Approved" />
+  if (pr.review === 'changes') return <MessageSquareDiff size={12} strokeWidth={1.5} className="text-modo-status-warning" aria-label="Changes requested" />
   return null
 }
 
@@ -99,21 +98,21 @@ function IssueRow({ issue }: { issue: Issue }) {
   )
 }
 
-function Section<T>({ label, items, rows, empty, render }: { label: string; items: T[]; rows: number; empty: string; render: (item: T) => ReactNode }) {
+function Section<T>({ label, items, rows = items.length, empty, render, className }: { label: string; items: T[]; rows?: number; empty: string; render: (item: T) => ReactNode; className?: string }) {
   return (
-    <Widget.Section label={label} trailing={items.length > rows ? `${rows} of ${items.length}` : undefined}>
-      {items.length === 0 ? <Widget.Row>{<span className="text-muted-foreground">{empty}</span>}</Widget.Row> : items.slice(0, rows).map(render)}
+    <Widget.Section label={label} trailing={items.length > rows ? `${rows} of ${items.length}` : items.length || undefined} className={className}>
+      {items.length === 0 ? <Widget.Row>{<span className="text-modo-muted-foreground">{empty}</span>}</Widget.Row> : items.slice(0, rows).map(render)}
     </Widget.Section>
   )
 }
 
-const Reviews = ({ inbox, rows, brief }: { inbox: Inbox; rows: number; brief?: boolean }) => (
+const Reviews = ({ inbox, rows, brief }: { inbox: Inbox; rows?: number; brief?: boolean }) => (
   <Section label="Review requests" items={inbox.reviews} rows={rows} empty="Nothing waiting for you" render={(pr) => <PrRow key={pr.url} pr={pr} brief={brief} />} />
 )
-const Mine = ({ inbox, rows, brief }: { inbox: Inbox; rows: number; brief?: boolean }) => (
+const Mine = ({ inbox, rows, brief }: { inbox: Inbox; rows?: number; brief?: boolean }) => (
   <Section label="Your pull requests" items={inbox.mine} rows={rows} empty="No open pull requests" render={(pr) => <PrRow key={pr.url} pr={pr} mine brief={brief} />} />
 )
-const Issues = ({ inbox, rows }: { inbox: Inbox; rows: number }) => (
+const Issues = ({ inbox, rows }: { inbox: Inbox; rows?: number }) => (
   <Section label="Assigned issues" items={inbox.issues} rows={rows} empty="No issues assigned" render={(issue) => <IssueRow key={issue.url} issue={issue} />} />
 )
 
@@ -125,18 +124,33 @@ function Header({ inbox, error }: { inbox: Inbox; error?: string }) {
   )
 }
 
+function Summary({ inbox, failing }: { inbox: Inbox; failing: number }) {
+  return (
+    <>
+      <Widget.Figure value={inbox.reviews.length} unit={inbox.reviews.length === 1 ? 'review waiting' : 'reviews waiting'} />
+      <Widget.Meta>
+        <Widget.MetaItem icon={GitPullRequestArrow}>{inbox.mine.length} open</Widget.MetaItem>
+        {failing > 0 && <Widget.MetaItem icon={CircleX}>{failing} failing</Widget.MetaItem>}
+        <Widget.MetaItem icon={CircleDot}>{inbox.issues.length} {inbox.issues.length === 1 ? 'issue' : 'issues'}</Widget.MetaItem>
+      </Widget.Meta>
+    </>
+  )
+}
+
 function View() {
   const { status, inbox, error } = state.use()
   const layout = useSheet()
+  const { openSettings } = usePlugin()
 
   if (status === 'signed-out')
-    return <Widget.Message icon={KeyRound} title="Connect GitHub" description="Add a personal access token in the GitHub plugin's settings." />
+    return <Widget.Message icon={KeyRound} title="Connect GitHub" description="Add a personal access token to see your reviews and pull requests." onAction={openSettings} layout={layout} />
   if (!inbox && status === 'error')
     return (
       <Widget.Message
         icon={CloudOff}
         title="GitHub didn't answer"
         description={error}
+        layout={layout}
         actions={
           <Button variant="secondary" size="compact" onClick={() => refresh()}>
             Try again
@@ -144,29 +158,39 @@ function View() {
         }
       />
     )
-  if (!inbox) return <Widget.Message icon={CircleDashed} title="Checking GitHub…" />
+  if (!inbox) return <Widget.Message icon={CircleDashed} title="Checking GitHub…" layout={layout} />
 
   const failing = inbox.mine.filter((pr) => pr.checks === 'failure').length
 
+  // The summary on top, then every list in full down to the bottom edge: reviews beside your pull requests and issues, each scrolling on its own.
   if (layout === 'tall')
     return (
-      <Widget.Sheet>
-        <Header inbox={inbox} error={error} />
-        <Reviews inbox={inbox} rows={TALL_ROWS} />
-        <Mine inbox={inbox} rows={TALL_ROWS} />
-        <Issues inbox={inbox} rows={TALL_ROWS} />
+      <Widget.Sheet className="gap-4">
+        <div className="flex min-w-0 flex-col gap-2">
+          <Header inbox={inbox} error={error} />
+          <Summary inbox={inbox} failing={failing} />
+        </div>
+        {/* Each column scrolls out of flow, so a long list never makes the view taller than the island. */}
+        <div className="grid min-h-0 flex-1 grid-cols-2 gap-5">
+          <div className="relative">
+            <div className="absolute inset-0 overflow-y-auto modo-scrollbar-hide">
+              <Reviews inbox={inbox} />
+            </div>
+          </div>
+          <div className="relative border-l border-modo-border">
+            <div className="absolute inset-0 flex flex-col gap-3 overflow-y-auto pl-5 modo-scrollbar-hide">
+              <Mine inbox={inbox} />
+              <Issues inbox={inbox} />
+            </div>
+          </div>
+        </div>
       </Widget.Sheet>
     )
 
   return (
     <Widget aside={inbox.reviews.length ? <Reviews inbox={inbox} rows={FIT_ROWS} brief /> : <Mine inbox={inbox} rows={FIT_ROWS} brief />}>
       <Header inbox={inbox} error={error} />
-      <Widget.Figure value={inbox.reviews.length} unit={inbox.reviews.length === 1 ? 'review waiting' : 'reviews waiting'} />
-      <Widget.Meta>
-        <Widget.MetaItem icon={GitPullRequestArrow}>{inbox.mine.length} open</Widget.MetaItem>
-        {failing > 0 && <Widget.MetaItem icon={CircleX}>{failing} failing</Widget.MetaItem>}
-        <Widget.MetaItem icon={CircleDot}>{inbox.issues.length} {inbox.issues.length === 1 ? 'issue' : 'issues'}</Widget.MetaItem>
-      </Widget.Meta>
+      <Summary inbox={inbox} failing={failing} />
     </Widget>
   )
 }

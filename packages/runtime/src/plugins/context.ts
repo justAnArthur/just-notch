@@ -5,6 +5,7 @@ import { on } from '../host/bus'
 import { call, log } from '../host/client'
 import { toResponse } from '../host/net'
 import { subscribeTopic } from '../host/topics'
+import { setSettingsTarget } from '../settings/target'
 
 // Subscriptions go through the context so they are ref-counted per topic.
 const RUNTIME_METHODS: Method[] = [...RUNTIME_ONLY, 'subscribe', 'unsubscribe']
@@ -86,6 +87,10 @@ export function createPluginContext({ manifest }: InstalledPlugin, live = true):
     },
     island: { get: getIslandState, subscribe: (cb) => own(subscribeIsland(cb)) },
     sheet: { get: getSheet, subscribe: (cb) => own(subscribeSheet(cb)) },
+    openSettings() {
+      setSettingsTarget({ page: `plugin:${id}` })
+      void call('runtime', 'window.openSettings', {})
+    },
   }
 
   return {

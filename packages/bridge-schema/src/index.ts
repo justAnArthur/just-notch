@@ -175,9 +175,12 @@ export interface HideWhen {
  * an addition, the major for a break; user and library plugins whose `engines.notch` doesn't match aren't loaded.
  * 1.0 is the surface plugins first shipped against, 1.1 adds `net` and `secrets`, 1.2 the launcher's `search`, 1.3
  * its result previews, 1.4 `windows`, 1.5 `hotkeys` and clipboard retention, 1.6
- * search action shortcuts, `stay` and number keys.
+ * search action shortcuts, `stay` and number keys. 1.13 adds `openSettings`, and its shared modules are modo-ui 3
+ * and motion 15: a plugin that imports `motion` itself gets motion 15's changes (modo's "Upgrading to 3.0"). 1.14 shares modo-ui 4,
+ * whose utilities are `*-modo-*` (`text-modo-muted-foreground`); the runtime loads modo-ui's compat.css, so a plugin
+ * built on 3's names keeps its look, and `bunx modo-ui-codemod-v4 src` moves its sources (modo's "Upgrading to 4.0").
  */
-export const API_VERSION = '1.12.0'
+export const API_VERSION = '1.14.0'
 
 interface Version {
   major: number

@@ -11,6 +11,8 @@ const call = vi.fn(async (_plugin: string, method: string, params: Record<string
   return null
 })
 vi.mock('../host/client', () => ({ call, log: vi.fn() }))
+const setSettingsTarget = vi.fn()
+vi.mock('../settings/target', () => ({ setSettingsTarget }))
 
 const { createPluginContext } = await import('./context')
 const { dispatch } = await import('../host/bus')
@@ -90,5 +92,14 @@ describe('ctx.secrets', () => {
 
   test('needs the secrets permission', async () => {
     await expect(createPluginContext(plugin(['net'])).ctx.secrets.get('token')).rejects.toThrow('needs the secrets permission')
+  })
+})
+
+describe('ctx.openSettings', () => {
+  test("opens the settings window on the plugin's own page", async () => {
+    call.mockClear()
+    createPluginContext(plugin([])).ctx.openSettings()
+    expect(setSettingsTarget).toHaveBeenCalledWith({ page: 'plugin:github' })
+    expect(call).toHaveBeenCalledWith('runtime', 'window.openSettings', {})
   })
 })

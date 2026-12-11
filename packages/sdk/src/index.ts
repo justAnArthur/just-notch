@@ -122,6 +122,8 @@ export interface PluginContext {
   readonly island: { get(): IslandState; subscribe(cb: (state: IslandState) => void): Unsubscribe }
   /** The open island's snap. */
   readonly sheet: { get(): Sheet; subscribe(cb: (sheet: Sheet) => void): Unsubscribe }
+  /** Opens this plugin's page in Settings: the way forward from a connect or empty state (API 1.13). */
+  openSettings(): void
 }
 
 /** What the runtime passes an icon: lucide-react icons take these as they are. */

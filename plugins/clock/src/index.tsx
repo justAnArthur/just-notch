@@ -119,7 +119,7 @@ function Settings() {
       <List.Section title="World clocks" aside={`${zones.length} of ${MAX_ZONES}`}>
         {zones.map((zone) => (
           <List.Row key={zone.timeZone} label={zone.city}>
-            <span className="min-w-0 truncate text-caption text-muted-foreground">{zone.timeZone}</span>
+            <span className="min-w-0 truncate text-modo-caption text-modo-muted-foreground">{zone.timeZone}</span>
             <Button variant="ghost" size="icon" aria-label={`Remove ${zone.city}`} onClick={() => setZones(zones.filter((z) => z !== zone))}>
               <X />
             </Button>
