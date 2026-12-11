@@ -39,7 +39,7 @@ just-notch is `apps/notch` in the just-apps monorepo and builds only inside a ju
 
 ## styling
 
-modo-ui rules apply (see its AGENTS.md / DESIGN.md in github.com/justAnArthur/modo, `ui/`): tokens only through its utilities (`bg-surface-N`, `text-<role>`, `text-muted-foreground`, `bg-hover`, `spring.*` from motion tiers), no arbitrary color/type/radius/shadow/motion values, no inline style for visuals. Arbitrary values are fine for layout geometry. Missing a step? Add a token in `tokens/*.css`.
+modo-ui rules apply (see its AGENTS.md / DESIGN.md in github.com/justAnArthur/modo, `ui/`): tokens only through its utilities (`bg-surface-N`, `text-<role>`, `text-modo-muted-foreground`, `bg-modo-hover`, `spring.*` from motion tiers), no arbitrary color/type/radius/shadow/motion values, no inline style for visuals. Arbitrary values are fine for layout geometry. Missing a step? Add a token in `tokens/*.css`.
 
 ## code style
 

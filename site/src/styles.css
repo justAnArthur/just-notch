@@ -7,7 +7,7 @@
   /* The three fields. --screen is modo's dark surface-2: the same grey the runtime's mock page
      uses behind the island, so the screenshots sit on it without a seam. */
   --screen: oklch(0.235 0 0);
-  --island: var(--ink); /* true black, modo's hardware token */
+  --island: var(--modo-ui-ink); /* true black, modo's hardware token */
   --gutter: clamp(16px, 3.2vw, 48px);
   --section: clamp(104px, 13vw, 200px);
   --measure: 1360px;
@@ -16,11 +16,11 @@
   --quiet: oklch(0.72 0 0);
 
   /* modo's app-sized text steps, floored at 13px for a reading page. */
-  --text-caption: 13px;
-  --text-micro: 13px;
-  --text-body-compact: 13px;
-  --text-caption-compact: 13px;
-  --text-micro-compact: 13px;
+  --modo-ui-text-caption: 13px;
+  --modo-ui-text-micro: 13px;
+  --modo-ui-text-body-compact: 13px;
+  --modo-ui-text-caption-compact: 13px;
+  --modo-ui-text-micro-compact: 13px;
 }
 
 html {
@@ -32,8 +32,8 @@ html {
 body {
   margin: 0;
   background: var(--island);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  color: var(--modo-ui-foreground);
+  font-family: var(--modo-ui-font-sans);
   font-feature-settings: 'cv11', 'ss01';
 }
 
@@ -65,8 +65,8 @@ a:focus-visible {
 }
 
 .field-light {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--modo-ui-background);
+  color: var(--modo-ui-foreground);
   --hairline: oklch(0 0 0 / 0.12);
   --quiet: oklch(0.45 0 0);
 }
@@ -125,11 +125,11 @@ a:focus-visible {
 /* The brand's action: modo's primary Button, filled with the one accent. */
 .brand-action {
   /* A step deeper than the accent itself so the white label holds 4.5:1. */
-  --primary: color-mix(in oklab, var(--accent-brand), black 24%);
-  --primary-foreground: oklch(1 0 0);
+  --modo-ui-primary: color-mix(in oklab, var(--accent-brand), black 24%);
+  --modo-ui-primary-foreground: oklch(1 0 0);
   /* The fill on the link itself as well as on modo's inner layer, so the action reads as a
      solid button to anything that measures the element (and with the inner layer pressed). */
-  background-color: var(--primary);
+  background-color: var(--modo-ui-primary);
 }
 
 /* ── Hero: the browser window is the screen, the island hangs from its top edge ── */
@@ -620,8 +620,8 @@ a:focus-visible {
 .faq {
   width: 100%;
   /* modo's app-sized text, raised to the page's reading size inside the FAQ. */
-  --text-body: 17px;
-  --leading-body: 1.5;
+  --modo-ui-text-body: 17px;
+  --modo-ui-leading-body: 1.5;
 }
 
 /* ── Build ── */
@@ -649,7 +649,7 @@ a:focus-visible {
 }
 
 .build-code {
-  --text-caption: 14px;
+  --modo-ui-text-caption: 14px;
 }
 
 .build-code .code {

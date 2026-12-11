@@ -46,7 +46,7 @@ function IssueRow({ issue }: { issue: Issue }) {
   return (
     <button
       type="button"
-      className="-mx-2 block rounded-md px-2 text-left hover:bg-hover focus-visible:bg-hover outline-none"
+      className="-mx-2 block rounded-md px-2 text-left hover:bg-modo-hover focus-visible:bg-modo-hover outline-none"
       onClick={() => void call('system.openUrl', { url: issue.url })}
     >
       <Widget.Row
@@ -59,7 +59,7 @@ function IssueRow({ issue }: { issue: Issue }) {
           </>
         }
       >
-        <span className="mr-2 tabular-nums text-muted-foreground">{issue.id}</span>
+        <span className="mr-2 tabular-nums text-modo-muted-foreground">{issue.id}</span>
         {issue.summary}
       </Widget.Row>
     </button>
@@ -116,7 +116,7 @@ function Results({ result, label, baseUrl, onOpen, onRetry }: ResultsProps) {
     <Widget.Section
       label={label}
       trailing={
-        <button type="button" className="hover:text-foreground" onClick={onOpen}>
+        <button type="button" className="hover:text-modo-foreground" onClick={onOpen}>
           {more > 0 ? `${more} more` : count}
         </button>
       }

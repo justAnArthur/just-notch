@@ -697,13 +697,13 @@ export default function Launcher({ geometry }: { geometry: ScreenGeometry }) {
 
       {/* Mounted from the first frame, so the field has focus and takes keys while the drop still falls. */}
       <motion.label
-        className="pointer-events-auto absolute flex items-center gap-3 rounded-full px-4 text-foreground"
+        className="pointer-events-auto absolute flex items-center gap-3 rounded-full px-4 text-modo-foreground"
         style={{ left: layout.rowLeft, top: layout.top, width: fieldW, height: PILL_H, clipPath: fieldClip }}
         initial={{ opacity: 0 }}
         animate={{ opacity: content ? 1 : 0 }}
         transition={{ duration: content ? FIELD_FADE : 0.06, ease: 'easeOut' }}
       >
-        <Search className="size-5 shrink-0 text-muted-foreground" />
+        <Search className="size-5 shrink-0 text-modo-muted-foreground" />
         <input
           ref={input}
           aria-label="Search"
@@ -711,11 +711,11 @@ export default function Launcher({ geometry }: { geometry: ScreenGeometry }) {
           placeholder={active ? active.title : layout.pillW >= PLACEHOLDER_PILL_W ? PLACEHOLDER : 'Search…'}
           spellCheck={false}
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-[20px] text-foreground outline-none placeholder:text-[17px] placeholder:text-muted-foreground"
+          className="min-w-0 flex-1 bg-transparent text-[20px] text-modo-foreground outline-none placeholder:text-[17px] placeholder:text-modo-muted-foreground"
           onChange={(event) => setQuery(event.target.value)}
         />
         {active && (
-          <span className="flex shrink-0 items-center gap-1 text-caption text-muted-foreground">
+          <span className="flex shrink-0 items-center gap-1 text-modo-caption text-modo-muted-foreground">
             <Kbd>{`⌘${(scope ?? 0) + 1}`}</Kbd>
           </span>
         )}
@@ -725,7 +725,7 @@ export default function Launcher({ geometry }: { geometry: ScreenGeometry }) {
       {loadingShown && (
         <div className="absolute overflow-hidden rounded-full" style={{ left: layout.rowLeft + 26, top: layout.top + PILL_H + 3, width: layout.rowW - 52, height: 1 }}>
           <motion.div
-            className="h-full w-1/3 rounded-full bg-muted-foreground"
+            className="h-full w-1/3 rounded-full bg-modo-muted-foreground"
             initial={{ x: '-100%' }}
             animate={{ x: '300%' }}
             transition={{ duration: 0.9, ease: 'easeInOut', repeat: Infinity }}
@@ -740,7 +740,7 @@ export default function Launcher({ geometry }: { geometry: ScreenGeometry }) {
           aria-label={`${s.title} ⌘${i + 1}`}
           aria-pressed={scope === i}
           tabIndex={-1}
-          className="absolute flex items-center justify-center rounded-full text-muted-foreground ring-1 ring-white/10 ring-inset hover:text-foreground aria-pressed:bg-white/12 aria-pressed:text-white aria-pressed:ring-white/25"
+          className="absolute flex items-center justify-center rounded-full text-modo-muted-foreground ring-1 ring-white/10 ring-inset hover:text-modo-foreground aria-pressed:bg-white/12 aria-pressed:text-white aria-pressed:ring-white/25"
           style={{
             left: layout.buttonCx(i) - BUTTON / 2,
             top: layout.top,
@@ -767,7 +767,7 @@ export default function Launcher({ geometry }: { geometry: ScreenGeometry }) {
         {showResults && (
           <motion.div
             key="results"
-            className="pointer-events-auto absolute overflow-hidden bg-[var(--island)] text-foreground ring-1 ring-white/10 ring-inset"
+            className="pointer-events-auto absolute overflow-hidden bg-[var(--island)] text-modo-foreground ring-1 ring-white/10 ring-inset"
             style={{ left: layout.rowLeft, top: layout.top + PILL_H + RESULTS_GAP, width: layout.rowW, borderRadius: SHEET_RADIUS, transformOrigin: 'top' }}
             initial={{ opacity: 0, scaleY: 0.85, y: -6, height: sheetH }}
             animate={{ opacity: 1, scaleY: 1, y: 0, height: sheetH }}
@@ -812,7 +812,7 @@ export default function Launcher({ geometry }: { geometry: ScreenGeometry }) {
         {hovered !== undefined && buttonScopes[hovered] && content && buttonsShown && (
           <motion.div
             key="scope-tip"
-            className="pointer-events-none absolute flex items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--island)] px-2.5 py-1.5 text-caption text-foreground ring-1 ring-white/10 ring-inset"
+            className="pointer-events-none absolute flex items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--island)] px-2.5 py-1.5 text-modo-caption text-modo-foreground ring-1 ring-white/10 ring-inset"
             style={{ left: layout.buttonCx(hovered), top: layout.top + PILL_H + 8, x: '-50%' }}
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}

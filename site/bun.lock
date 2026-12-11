@@ -5,8 +5,8 @@
     "": {
       "name": "@just-notch/site",
       "dependencies": {
-        "@justanarthur/modo-ui": "^3.1.0",
-        "@justanarthur/modo-ui-notch": "^0.10.1",
+        "@justanarthur/modo-ui": "^4.3.0",
+        "@justanarthur/modo-ui-notch": "^0.11.0",
         "lucide-react": "^1.72.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
@@ -63,9 +63,9 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@justanarthur/modo-ui": ["@justanarthur/modo-ui@3.1.0", "", { "dependencies": { "@base-ui/react": "1.4.1", "@fontsource-variable/inter": "^5.3.0", "class-variance-authority": "^0.7.1", "cn": "0.3.3", "date-fns": "^4.4.0", "lucide-react": "^1.47.0", "marked": "^18.0.14", "motion": "^15.0.2", "react-day-picker": "^10.0.2", "sugar-high": "^2.5.1" }, "peerDependencies": { "@justanarthur/modo": ">=1", "react": ">=18", "react-dom": ">=18", "unocss": ">=66" }, "optionalPeers": ["@justanarthur/modo", "unocss"] }, "sha512-oHSMkyR0RuuCZUum6UQ/aSCyypNgVbkcga7LP15L464DcjFRGHvkxh8T0aYWTl3llzc4y6ySuNgBSKRMPNoHAw=="],
+    "@justanarthur/modo-ui": ["@justanarthur/modo-ui@4.3.0", "", { "dependencies": { "@base-ui/react": "1.4.1", "@fontsource-variable/inter": "^5.3.0", "class-variance-authority": "^0.7.1", "cn": "0.3.3", "date-fns": "^4.4.0", "lucide-react": "^1.47.0", "marked": "^18.0.14", "motion": "^15.0.2", "react-day-picker": "^10.0.2", "sugar-high": "^2.5.1" }, "peerDependencies": { "@justanarthur/modo": ">=1", "react": ">=18", "react-dom": ">=18", "unocss": ">=66" }, "optionalPeers": ["@justanarthur/modo", "unocss"], "bin": { "modo-ui-codemod-v4": "dist/codemod/v4.js" } }, "sha512-Llk36TvimEyHnBfZ+BUTm1gkXbsTHtVWl7tfTbcdGTk7PXTdo6BCJec9aEUWzX74FzVMAO2zdwRtcm0d3Pmd6g=="],
 
-    "@justanarthur/modo-ui-notch": ["@justanarthur/modo-ui-notch@0.10.1", "", { "dependencies": { "lucide-react": "^1.47.0", "motion": "^15.0.2" }, "peerDependencies": { "@justanarthur/modo-ui": "^3.0.0", "react": ">=18", "react-dom": ">=18" } }, "sha512-rhzxtHFmXve6zU1NQXsS+COlH/xyAM8cnHvK/k12VlVqGIpFRQ8UyUBJHkw4Rbtx/5Z6QU+A8JxQNSIthQ3NoA=="],
+    "@justanarthur/modo-ui-notch": ["@justanarthur/modo-ui-notch@0.11.0", "", { "dependencies": { "lucide-react": "^1.47.0", "motion": "^15.0.2" }, "peerDependencies": { "@justanarthur/modo-ui": "^4.0.0", "react": ">=18", "react-dom": ">=18" } }, "sha512-KjGg/oPLcbS4Tb8bhaap1FhMx6k8BeXLuIA1+CSQQ2lGfijZCoP7Kcv63TVPwwcMdNlm8n0+u/N+4I/v3O0t1Q=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.6", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || 2.0.0-beta.2", "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2" } }, "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw=="],
 

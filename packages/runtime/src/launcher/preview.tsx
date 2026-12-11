@@ -47,7 +47,7 @@ export function Preview({ row }: { row: Row | undefined }) {
         ) : preview?.text ? (
           // Body size, top-aligned, fading out where it's cut rather than ending mid-line.
           <p
-            className={`h-full w-full self-start overflow-hidden whitespace-pre-wrap break-words ${preview.mono ? 'font-mono text-[13px]' : 'text-body'}`}
+            className={`h-full w-full self-start overflow-hidden whitespace-pre-wrap break-words ${preview.mono ? 'font-modo-mono text-[13px]' : 'text-modo-body'}`}
             style={{ maskImage: 'linear-gradient(to bottom, black 75%, transparent)' }}
           >
             {preview.text}
@@ -60,16 +60,16 @@ export function Preview({ row }: { row: Row | undefined }) {
         {/* The text says it all already: its first line is the title. */}
         {!preview?.text && <p className="truncate font-medium">{row.title}</p>}
         {preview?.details?.length ? (
-          <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-caption">
+          <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-modo-caption">
             {preview.details.map((d) => (
               <div key={d.label} className="contents">
-                <dt className="text-muted-foreground">{d.label}</dt>
+                <dt className="text-modo-muted-foreground">{d.label}</dt>
                 <dd className="truncate text-right">{d.value}</dd>
               </div>
             ))}
           </dl>
         ) : (
-          row.subtitle && <p className="truncate text-caption text-muted-foreground">{row.subtitle}</p>
+          row.subtitle && <p className="truncate text-modo-caption text-modo-muted-foreground">{row.subtitle}</p>
         )}
       </div>
     </aside>

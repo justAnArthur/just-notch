@@ -27,25 +27,25 @@ function useNotes(version: string): Notes {
 export default function WhatsNew({ version }: { version: string }) {
   const notes = useNotes(version)
   return (
-    <main className="flex h-screen flex-col gap-4 px-10 pt-10 pb-8 text-foreground">
+    <main className="flex h-screen flex-col gap-4 px-10 pt-10 pb-8 text-modo-foreground">
       <div className="flex flex-col gap-1">
-        <h1 className="m-0 text-title weight-semibold">What's new in Just Notch {version}</h1>
-        <p className="m-0 text-body text-muted-foreground">Just Notch updated itself. Here's what changed.</p>
+        <h1 className="m-0 text-modo-title weight-modo-semibold">What's new in Just Notch {version}</h1>
+        <p className="m-0 text-modo-body text-modo-muted-foreground">Just Notch updated itself. Here's what changed.</p>
       </div>
       <div className="-mx-2 min-h-0 flex-1 overflow-y-auto">
-        {!notes && <p className="m-0 px-2 text-body text-muted-foreground">Loading the release notes…</p>}
+        {!notes && <p className="m-0 px-2 text-modo-body text-modo-muted-foreground">Loading the release notes…</p>}
         {notes && 'error' in notes && (
-          <p className="m-0 px-2 text-body text-muted-foreground">Couldn't load the release notes. They're on GitHub.</p>
+          <p className="m-0 px-2 text-modo-body text-modo-muted-foreground">Couldn't load the release notes. They're on GitHub.</p>
         )}
         {notes && 'areas' in notes && notes.areas.length === 0 && (
-          <p className="m-0 px-2 text-body text-muted-foreground">Small fixes and polish in this one.</p>
+          <p className="m-0 px-2 text-modo-body text-modo-muted-foreground">Small fixes and polish in this one.</p>
         )}
         {notes && 'areas' in notes && notes.areas.length > 0 && (
           <div className="flex flex-col gap-5 px-2">
             {notes.areas.map((area) => (
               <section key={area.id} className="flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between">
-                  <h2 className="m-0 text-caption weight-medium text-muted-foreground">{area.name}</h2>
+                  <h2 className="m-0 text-modo-caption weight-modo-medium text-modo-muted-foreground">{area.name}</h2>
                   {area.history && (
                     <Button variant="link" size="compact" onClick={() => area.history && openUrl(area.history)}>
                       History
@@ -54,7 +54,7 @@ export default function WhatsNew({ version }: { version: string }) {
                 </div>
                 <ul className="m-0 flex list-none flex-col gap-1 p-0">
                   {area.changes.map((change) => (
-                    <li key={change} className="text-body">
+                    <li key={change} className="text-modo-body">
                       {change}
                     </li>
                   ))}

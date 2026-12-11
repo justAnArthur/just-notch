@@ -125,7 +125,7 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
                 type="button"
                 aria-label="Settings"
                 aria-pressed={settings}
-                className={cn(TAB_BUTTON, settings ? 'bg-active text-foreground' : 'text-muted-foreground hover:bg-hover hover:text-foreground')}
+                className={cn(TAB_BUTTON, settings ? 'bg-modo-active text-modo-foreground' : 'text-modo-muted-foreground hover:bg-modo-hover hover:text-modo-foreground')}
                 onClick={() => (settings ? select(tabs[0]?.id) : select(SETTINGS_TAB))}
               >
                 <SettingsIcon size={TAB_ICON.size} strokeWidth={settings ? TAB_ICON.lit : TAB_ICON.stroke} />
@@ -144,7 +144,7 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
           data-island-content
           // On the first snap a vertical swipe moves the island (down to the tall snap, where the view fits), not this.
           data-swipe-through={fills ? undefined : ''}
-          className="edge-fade edge-fade-y relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-1 pb-5 scrollbar-hide"
+          className="edge-fade edge-fade-y relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-1 pb-5 modo-scrollbar-hide"
         >
           {/* A tab fills the snap's fixed height, so a short view centres in it (a widget centres itself) instead of
               leaving the bottom empty; a long one scrolls. */}
@@ -154,7 +154,7 @@ export default function Expanded({ primary, shape, geometry, step, onFit }: Expa
             ) : tab ? (
               <PluginView key={tab.id} plugin={tab.plugin} view={tab.view} />
             ) : (
-              <div className="flex h-24 items-center justify-center text-caption text-muted-foreground">Nothing here yet</div>
+              <div className="flex h-24 items-center justify-center text-modo-caption text-modo-muted-foreground">Nothing here yet</div>
             )}
           </div>
         </div>

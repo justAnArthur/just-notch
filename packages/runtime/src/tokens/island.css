@@ -1,7 +1,7 @@
 /*
  * The island is always true black, the color of the hardware notch it grows
  * out of. `.island` pins the dark scheme and restarts modo-ui's surface
- * ladder from that black, so `bg-surface-2` inside it reads as a raised tile.
+ * ladder from that black, so `bg-modo-surface-2` inside it reads as a raised tile.
  *
  * modo-ui resolves its light-dark() tokens where they are declared
  * (`:root, .light, .dark`), so the scope carries `dark` as well. It sits on
@@ -13,34 +13,34 @@
 :root {
   --island: oklch(0 0 0);
   /* The notch kit's name for the same black. */
-  --ink: var(--island);
+  --modo-ui-ink: var(--island);
 }
 
 .island.island {
   color-scheme: dark;
 
-  --background: var(--island);
-  --surface-1: var(--island);
-  --surface-2: oklch(0.17 0 0);
-  --surface-3: oklch(0.205 0 0);
-  --surface-4: oklch(0.235 0 0);
-  --surface-5: oklch(0.264 0 0);
-  --surface-6: oklch(0.293 0 0);
-  --surface-7: oklch(0.321 0 0);
-  --surface-8: oklch(0.349 0 0);
-  --card: var(--surface-3);
-  --muted: var(--surface-2);
+  --modo-ui-background: var(--island);
+  --modo-ui-surface-1: var(--island);
+  --modo-ui-surface-2: oklch(0.17 0 0);
+  --modo-ui-surface-3: oklch(0.205 0 0);
+  --modo-ui-surface-4: oklch(0.235 0 0);
+  --modo-ui-surface-5: oklch(0.264 0 0);
+  --modo-ui-surface-6: oklch(0.293 0 0);
+  --modo-ui-surface-7: oklch(0.321 0 0);
+  --modo-ui-surface-8: oklch(0.349 0 0);
+  --modo-ui-card: var(--modo-ui-surface-3);
+  --modo-ui-muted: var(--modo-ui-surface-2);
 
-  --shadow-1: var(--shadow-dark-1);
-  --shadow-2: var(--shadow-dark-2);
-  --shadow-3: var(--shadow-dark-3);
-  --shadow-4: var(--shadow-dark-4);
-  --shadow-5: var(--shadow-dark-5);
-  --shadow-6: var(--shadow-dark-6);
-  --shadow-7: var(--shadow-dark-7);
-  --shadow-8: var(--shadow-dark-8);
-  --shadow-2-inset: var(--shadow-dark-2);
-  --shadow-3-inset: var(--shadow-dark-3);
+  --modo-ui-shadow-1: var(--modo-ui-shadow-dark-1);
+  --modo-ui-shadow-2: var(--modo-ui-shadow-dark-2);
+  --modo-ui-shadow-3: var(--modo-ui-shadow-dark-3);
+  --modo-ui-shadow-4: var(--modo-ui-shadow-dark-4);
+  --modo-ui-shadow-5: var(--modo-ui-shadow-dark-5);
+  --modo-ui-shadow-6: var(--modo-ui-shadow-dark-6);
+  --modo-ui-shadow-7: var(--modo-ui-shadow-dark-7);
+  --modo-ui-shadow-8: var(--modo-ui-shadow-dark-8);
+  --modo-ui-shadow-2-inset: var(--modo-ui-shadow-dark-2);
+  --modo-ui-shadow-3-inset: var(--modo-ui-shadow-dark-3);
 }
 
 /* The panel is a transparent window over the desktop: only the island paints. */
@@ -51,7 +51,7 @@ html[data-notch='island'] body {
 
 /* In a browser (the mock host) a raised backdrop stands in for the desktop, so the black island shows. */
 html[data-notch='mock'] body {
-  background-color: var(--surface-4);
+  background-color: var(--modo-ui-surface-4);
 }
 
 /*

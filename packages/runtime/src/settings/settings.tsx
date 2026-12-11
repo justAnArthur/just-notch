@@ -89,7 +89,7 @@ function Updates({ state, checked, check, install }: ReturnType<typeof useUpdate
 
   return (
     <span className="flex items-center gap-2">
-      {text && <span className="text-muted-foreground">{text}</span>}
+      {text && <span className="text-modo-muted-foreground">{text}</span>}
       {state.kind === 'available' ? (
         <Button variant="link" size="compact" onClick={install}>
           Install…

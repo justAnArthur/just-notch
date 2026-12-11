@@ -44,7 +44,7 @@ export default function DevToolbar() {
             </Button>
           ))}
         </div>
-        <p className="text-caption text-muted-foreground">
+        <p className="text-modo-caption text-modo-muted-foreground">
           {island} · hit {regions || 'none'}
         </p>
       </div>

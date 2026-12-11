@@ -187,7 +187,7 @@ function Settings() {
       </List.Section>
       <Retention />
       <IgnoredApps />
-      <p className="px-3 text-caption text-muted-foreground">History stays on this Mac. Copies marked as passwords are never saved.</p>
+      <p className="px-3 text-modo-caption text-modo-muted-foreground">History stays on this Mac. Copies marked as passwords are never saved.</p>
     </List>
   )
 }

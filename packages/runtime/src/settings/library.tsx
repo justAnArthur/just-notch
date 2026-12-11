@@ -154,7 +154,7 @@ export default function LibraryPage({
       {sections.available.length > 0 ? (
         <LibraryListing title="Available" entries={sections.available} onOpen={onOpen} {...actions} />
       ) : (
-        <p className="m-0 pl-2 text-body text-muted-foreground">You have every plugin in the library.</p>
+        <p className="m-0 pl-2 text-modo-body text-modo-muted-foreground">You have every plugin in the library.</p>
       )}
       {waitingOnApp.length > 0 && (
         <List>

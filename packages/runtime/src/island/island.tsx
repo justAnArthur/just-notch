@@ -391,13 +391,13 @@ export default function Island({ geometry }: { geometry: ScreenGeometry }) {
         </g>
       </svg>
 
-      <motion.div className="pointer-events-none absolute inset-0 text-foreground" style={moving ? { clipPath } : undefined}>
+      <motion.div className="pointer-events-none absolute inset-0 text-modo-foreground" style={moving ? { clipPath } : undefined}>
         <AnimatePresence initial={false}>{content}</AnimatePresence>
       </motion.div>
 
       {(split || bubbleShown) && (
         <motion.div
-          className="pointer-events-auto absolute top-0 left-0 flex items-center justify-center text-foreground"
+          className="pointer-events-auto absolute top-0 left-0 flex items-center justify-center text-modo-foreground"
           style={{ x: bubbleLeft, y: notch.h / 2 - bubble.r, width: bubble.r * 2, height: bubble.r * 2 }}
         >
           <AnimatePresence initial={false}>

@@ -14,7 +14,7 @@ export const ROW_RADIUS = 8
 
 /** One key style for every hint: `Open ↩`, `Actions ⌘K`, `⌘3`, the scope's `⌘2`. */
 export function Kbd({ children }: { children: string }) {
-  return <kbd className="rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[11px] leading-none text-muted-foreground">{children}</kbd>
+  return <kbd className="rounded-md bg-white/10 px-1.5 py-0.5 font-modo-sans text-[11px] leading-none text-modo-muted-foreground">{children}</kbd>
 }
 
 /** `Application` under Applications, `Window Management` under Window Management: said once, by the header. */
@@ -52,7 +52,7 @@ export function Results({ sections, selected, onSelect, onRun, compact, numbered
     <div ref={list} role="listbox" aria-label="Results" className="h-full overflow-y-auto" style={{ padding: SHEET_PAD }}>
       {sections.map((section) => (
         <div key={section.title} role="group" aria-label={section.title}>
-          <p className="flex items-end px-3 pb-1 text-[11px] font-semibold text-muted-foreground" style={{ height: HEADER_H }}>
+          <p className="flex items-end px-3 pb-1 text-[11px] font-semibold text-modo-muted-foreground" style={{ height: HEADER_H }}>
             {section.title}
           </p>
           {section.rows.map((row) => {
@@ -64,7 +64,7 @@ export function Results({ sections, selected, onSelect, onRun, compact, numbered
                 role="option"
                 aria-selected={active}
                 data-selected={active || undefined}
-                className={`flex cursor-default items-center gap-3 px-3 aria-selected:bg-surface-3 ${row.failed ? 'text-muted-foreground' : ''}`}
+                className={`flex cursor-default items-center gap-3 px-3 aria-selected:bg-modo-surface-3 ${row.failed ? 'text-modo-muted-foreground' : ''}`}
                 style={{ height: row.answer ? ANSWER_H : ROW_H, borderRadius: ROW_RADIUS }}
                 onPointerMove={() => !active && onSelect(i)}
                 onClick={() => onRun(i)}
@@ -80,7 +80,7 @@ export function Results({ sections, selected, onSelect, onRun, compact, numbered
                     warn={confirming?.id === row.id}
                   />
                 )}
-                <span className="flex shrink-0 items-center gap-2 text-caption text-muted-foreground">
+                <span className="flex shrink-0 items-center gap-2 text-modo-caption text-modo-muted-foreground">
                   {active ? (
                     <>
                       {row.actions[0] && (
@@ -115,8 +115,8 @@ function Plain({ row, icon, icons, compact, warn }: { row: Row; icon?: RowIcon; 
     <>
       <Icon icon={icon} icons={icons} />
       <span className="flex min-w-0 flex-1 items-baseline gap-2">
-        <span className={`truncate ${warn ? 'text-status-warning' : ''}`}>{row.title}</span>
-        {row.subtitle && !compact && <span className="truncate text-caption text-muted-foreground">{row.subtitle}</span>}
+        <span className={`truncate ${warn ? 'text-modo-status-warning' : ''}`}>{row.title}</span>
+        {row.subtitle && !compact && <span className="truncate text-modo-caption text-modo-muted-foreground">{row.subtitle}</span>}
       </span>
     </>
   )
@@ -128,10 +128,10 @@ function Answer({ row }: { row: Row }) {
   return (
     <span className="grid min-w-0 flex-1 grid-cols-[1fr_auto_1fr] items-center gap-3">
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-[17px] text-muted-foreground">{answer.expression}</span>
-        {answer.detail && <span className="truncate text-caption text-muted-foreground/70">{answer.detail}</span>}
+        <span className="truncate text-[17px] text-modo-muted-foreground">{answer.expression}</span>
+        {answer.detail && <span className="truncate text-modo-caption text-modo-muted-foreground/70">{answer.detail}</span>}
       </span>
-      <span className="text-muted-foreground">→</span>
+      <span className="text-modo-muted-foreground">→</span>
       <span className="truncate text-right text-[28px] font-semibold leading-tight tabular-nums">{answer.result}</span>
     </span>
   )
@@ -147,7 +147,7 @@ export function Icon({ icon, icons, large }: { icon?: RowIcon; icons: Map<string
   if (src) return <img src={src} alt="" className={`${box} shrink-0 rounded-md object-contain`} draggable={false} />
   const Glyph = icon && 'glyph' in icon ? icon.glyph : undefined
   return (
-    <span className={`flex ${box} shrink-0 items-center justify-center bg-surface-3 text-foreground/80 ${large ? 'rounded-2xl' : 'rounded-lg'}`}>
+    <span className={`flex ${box} shrink-0 items-center justify-center bg-modo-surface-3 text-modo-foreground/80 ${large ? 'rounded-2xl' : 'rounded-lg'}`}>
       {Glyph && <Glyph className={large ? 'size-10' : 'size-4'} />}
     </span>
   )
@@ -155,5 +155,5 @@ export function Icon({ icon, icons, large }: { icon?: RowIcon; icons: Map<string
 
 /** One line in place of results: nothing found, or a scope waiting for a query. */
 export function Note({ children }: { children: string }) {
-  return <p className="px-5 py-4 text-muted-foreground">{children}</p>
+  return <p className="px-5 py-4 text-modo-muted-foreground">{children}</p>
 }

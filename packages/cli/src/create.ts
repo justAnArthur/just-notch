@@ -58,21 +58,21 @@ function Clock() {
     return () => clearInterval(timer)
   }, [])
   return (
-    <span className="text-caption tabular-nums text-foreground">
+    <span className="text-modo-caption tabular-nums text-modo-foreground">
       {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
     </span>
   )
 }
 
 function Hello() {
-  return <p className="text-subtitle text-foreground px-4 py-2">Hello from ${name}</p>
+  return <p className="text-modo-subtitle text-modo-foreground px-4 py-2">Hello from ${name}</p>
 }
 
 function Widget() {
   const { activity } = usePlugin()
   return (
     <div className="flex flex-col items-start gap-2 p-3">
-      <p className="text-body text-muted-foreground">A plugin built with notch create.</p>
+      <p className="text-modo-body text-modo-muted-foreground">A plugin built with notch create.</p>
       <Button variant="secondary" size="compact" onClick={() => activity.flash({ priority: 'alert', view: Hello })}>
         Say hello
       </Button>
@@ -118,7 +118,7 @@ export async function createPlugin(id: string, parent: string): Promise<string> 
     dependencies: { '@just-notch/sdk': repo ? 'workspace:*' : range },
     peerDependencies: { react: '>=19' },
     devDependencies: {
-      '@justanarthur/modo-ui': '^3.1.0',
+      '@justanarthur/modo-ui': '^4.3.0',
       '@just-notch/cli': repo ? 'workspace:*' : range,
       ...(repo ? {} : { typescript: '^5.9.0', '@types/react': '^19.2.0' }),
     },

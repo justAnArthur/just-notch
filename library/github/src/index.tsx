@@ -42,9 +42,9 @@ const state = signal<State>({ status: 'loading' })
 let refresh = () => {}
 
 const CHECKS_COLOR: Record<Checks, string> = {
-  success: 'var(--status-success)',
-  failure: 'var(--status-error)',
-  pending: 'var(--status-warning)',
+  success: 'var(--modo-ui-status-success)',
+  failure: 'var(--modo-ui-status-error)',
+  pending: 'var(--modo-ui-status-warning)',
   none: 'transparent',
 }
 
@@ -56,7 +56,7 @@ function useOpen() {
 function Item({ url, leading, color, trailing, children }: { url: string; leading: ReactNode; color?: string; trailing?: ReactNode; children: ReactNode }) {
   const open = useOpen()
   return (
-    <button type="button" className="-mx-1.5 block w-[calc(100%+0.75rem)] rounded-md px-1.5 text-left hover:bg-hover" onClick={() => open(url)}>
+    <button type="button" className="-mx-1.5 block w-[calc(100%+0.75rem)] rounded-md px-1.5 text-left hover:bg-modo-hover" onClick={() => open(url)}>
       <Widget.Row leading={leading} color={color} trailing={trailing}>
         {children}
       </Widget.Row>
@@ -102,7 +102,7 @@ function IssueRow({ issue }: { issue: Issue }) {
 function Section<T>({ label, items, rows, empty, render }: { label: string; items: T[]; rows: number; empty: string; render: (item: T) => ReactNode }) {
   return (
     <Widget.Section label={label} trailing={items.length > rows ? `${rows} of ${items.length}` : undefined}>
-      {items.length === 0 ? <Widget.Row>{<span className="text-muted-foreground">{empty}</span>}</Widget.Row> : items.slice(0, rows).map(render)}
+      {items.length === 0 ? <Widget.Row>{<span className="text-modo-muted-foreground">{empty}</span>}</Widget.Row> : items.slice(0, rows).map(render)}
     </Widget.Section>
   )
 }
