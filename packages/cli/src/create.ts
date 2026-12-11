@@ -118,7 +118,7 @@ export async function createPlugin(id: string, parent: string): Promise<string> 
     dependencies: { '@just-notch/sdk': repo ? 'workspace:*' : range },
     peerDependencies: { react: '>=19' },
     devDependencies: {
-      '@justanarthur/modo-ui': '^2.2.0',
+      '@justanarthur/modo-ui': '^3.1.0',
       '@just-notch/cli': repo ? 'workspace:*' : range,
       ...(repo ? {} : { typescript: '^5.9.0', '@types/react': '^19.2.0' }),
     },
